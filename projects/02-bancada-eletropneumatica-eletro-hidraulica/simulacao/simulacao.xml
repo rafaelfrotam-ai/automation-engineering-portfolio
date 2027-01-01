@@ -1,0 +1,983 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="MasterTool IEC XE" productVersion="MasterTool IEC XE 3.78" creationDateTime="2026-12-31T22:06:24.0988656" />
+  <contentHeader name="Projeto2_Bancada_XP340.project" modificationDateTime="2026-12-31T21:58:56.9075959">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Project" type="string">Projeto2_Bancada_XP340</property>
+          <property name="Project Profile" type="string">MachineProfile</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_Planta" pouType="functionBlock">
+        <interface>
+          <localVars>
+            <variable name="CURSO">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> quanto o cilindro anda em 20 ms</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PRESSAO">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// Modelo dos cilindros, só para simulação. Chamado a cada 20 ms.
+// Os tempos de curso são escolhidos, não medidos na bancada.
+FUNCTION_BLOCK FB_Planta
+VAR
+	CURSO : REAL;     // quanto o cilindro anda em 20 ms
+	PRESSAO : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Modelo dos cilindros, só para simulação. Chamado a cada 20 ms.
+ Os tempos de curso são escolhidos, não medidos na bancada.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// 1) Partida ou troca de circuito: cilindros na posição inicial
+IF NOT SIM.INICIADO OR (HIDR XOR SIM.HIDR_ANT) THEN
+    SIM.POS_A := SEL(HIDR, 1.0, 0.0);
+    SIM.POS_B := SEL(HIDR, 0.0, 1.0);
+    SIM.VA_AVANCA := NOT HIDR;
+    SIM.VB_AVANCA := HIDR;
+    SIM.HIDR_ANT := HIDR;
+    SIM.INICIADO := TRUE;
+END_IF;
+
+// 2) Válvulas. Duplo solenoide guarda a última posição; retorno por mola, não.
+IF S1 XOR S2 THEN
+    SIM.VA_AVANCA := SEL(HIDR, S2, S1);
+END_IF;
+IF NOT HIDR THEN
+    SIM.VB_AVANCA := S3 AND NOT SIM.S3_ROMPIDO;
+ELSIF S3 XOR S4 THEN
+    SIM.VB_AVANCA := S4;
+END_IF;
+
+// 3) Cilindros. Só há pressão com o Y0 ligado e o relé de segurança armado.
+PRESSAO := RELE_SEG AND Y0;
+CURSO := SEL(HIDR, 0.02, 0.01);    // curso de 1,0 s na pneumática e 2,0 s na hidráulica
+IF PRESSAO AND NOT SIM.TRAVA_A THEN
+    SIM.POS_A := LIMIT(0.0, SIM.POS_A + SEL(SIM.VA_AVANCA, -CURSO, CURSO), 1.0);
+END_IF;
+IF (PRESSAO OR NOT HIDR) AND NOT SIM.TRAVA_B THEN    // na pneumática, a mola recua o B mesmo sem pressão
+    SIM.POS_B := LIMIT(0.0, SIM.POS_B + SEL(PRESSAO AND SIM.VB_AVANCA, -CURSO, CURSO), 1.0);
+END_IF;
+
+// 4) Sensores, com os defeitos ligados pela lista de variáveis
+A_REC := (SIM.POS_A &lt; 0.005 OR SIM.P1_PRESO) AND NOT SIM.P1_MORTO;
+A_AV  := (SIM.POS_A &gt; 0.995 OR SIM.P2_PRESO) AND NOT SIM.P2_MORTO;
+B_REC := (SIM.POS_B &lt; 0.005 OR SIM.P3_PRESO) AND NOT SIM.P3_MORTO;
+B_AV  := (SIM.POS_B &gt; 0.995 OR SIM.P4_PRESO) AND NOT SIM.P4_MORTO;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">// Modelo dos cilindros, só para simulação. Chamado a cada 20 ms.
+// Os tempos de curso são escolhidos, não medidos na bancada.
+FUNCTION_BLOCK FB_Planta
+VAR
+	CURSO : REAL;     // quanto o cilindro anda em 20 ms
+	PRESSAO : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Simulacao" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="Planta">
+              <type>
+                <derived name="FB_Planta" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> modelo dos cilindros</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rStop">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> borda do toque em Stop</xhtml>
+              </documentation>
+            </variable>
+            <variable name="STOP_P">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pulso do toque em Stop</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rEmerg">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> borda do toque em Emergência</xhtml>
+              </documentation>
+            </variable>
+            <variable name="EMERG_P">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pulso do toque em Emergência</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rRearme">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> borda do Rearme do painel</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TOQUE_REARME">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pulso do Rearme do painel</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Simulacao
+VAR
+	/// modelo dos cilindros
+	Planta: FB_Planta;
+	/// borda do toque em Stop
+	rStop: R_TRIG;
+	/// pulso do toque em Stop
+	STOP_P: BOOL;
+	/// borda do toque em Emergência
+	rEmerg: R_TRIG;
+	/// pulso do toque em Emergência
+	EMERG_P: BOOL;
+	/// borda do Rearme do painel
+	rRearme: R_TRIG;
+	/// pulso do Rearme do painel
+	TOQUE_REARME: BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Na máquina, vale a chave do painel.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Stop do painel simulado: toque na tela</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="4" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>IHM.BT_STOP</variable>
+            </contact>
+            <block localId="3" typeName="R_TRIG" instanceName="rStop">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CLK">
+                  <connectionPointIn>
+                    <connection refLocalId="4" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="5" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>STOP_P</variable>
+            </coil>
+            <comment localId="6" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="7">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Stop do painel simulado: cada toque troca o estado</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="8" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>STOP_P</variable>
+            </contact>
+            <contact localId="9" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B1_STOP</variable>
+            </contact>
+            <contact localId="10" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>STOP_P</variable>
+            </contact>
+            <contact localId="11" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B1_STOP</variable>
+            </contact>
+            <coil localId="12" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="9" />
+                <connection refLocalId="11" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B1_STOP</variable>
+            </coil>
+            <comment localId="13" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="14">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Emergência do painel simulado: toque na tela</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="16" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>IHM.BT_EMERG</variable>
+            </contact>
+            <block localId="15" typeName="R_TRIG" instanceName="rEmerg">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CLK">
+                  <connectionPointIn>
+                    <connection refLocalId="16" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="17" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>EMERG_P</variable>
+            </coil>
+            <comment localId="18" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="19">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Emergência do painel simulado: cada toque troca o estado</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="20" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>EMERG_P</variable>
+            </contact>
+            <contact localId="21" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="20" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B3_EMERG</variable>
+            </contact>
+            <contact localId="22" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>EMERG_P</variable>
+            </contact>
+            <contact localId="23" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="22" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B3_EMERG</variable>
+            </contact>
+            <coil localId="24" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="21" />
+                <connection refLocalId="23" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B3_EMERG</variable>
+            </coil>
+            <comment localId="25" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Vale só o toque. Botão preso não rearma.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="26">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rearme do relé simulado: toque no botão do painel</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="28" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B2_ACK</variable>
+            </contact>
+            <block localId="27" typeName="R_TRIG" instanceName="rRearme">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CLK">
+                  <connectionPointIn>
+                    <connection refLocalId="28" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="29" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="27" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>TOQUE_REARME</variable>
+            </coil>
+            <comment localId="30" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Desarma com a emergência e só volta pelo Rearme do painel.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="31">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Relé de segurança simulado</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="32" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>TOQUE_REARME</variable>
+            </contact>
+            <contact localId="33" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>RELE_SEG</variable>
+            </contact>
+            <contact localId="34" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="32" />
+                <connection refLocalId="33" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B3_EMERG</variable>
+            </contact>
+            <contact localId="35" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>RELE_SEG</variable>
+            </contact>
+            <contact localId="36" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="35" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>SIM.RELE_COLADO</variable>
+            </contact>
+            <coil localId="37" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="34" />
+                <connection refLocalId="36" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>RELE_SEG</variable>
+            </coil>
+            <comment localId="38" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Move os cilindros e escreve os quatro sensores.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="39">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Modelo dos cilindros, em ST</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <block localId="40" typeName="FB_Planta" instanceName="Planta">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables />
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Simulacao
+VAR
+	/// modelo dos cilindros
+	Planta: FB_Planta;
+	/// borda do toque em Stop
+	rStop: R_TRIG;
+	/// pulso do toque em Stop
+	STOP_P: BOOL;
+	/// borda do toque em Emergência
+	rEmerg: R_TRIG;
+	/// pulso do toque em Emergência
+	EMERG_P: BOOL;
+	/// borda do Rearme do painel
+	rRearme: R_TRIG;
+	/// pulso do Rearme do painel
+	TOQUE_REARME: BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="SIM" retain="true">
+        <variable name="INICIADO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> o modelo já partiu uma vez</xhtml>
+          </documentation>
+        </variable>
+        <variable name="HIDR_ANT">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> circuito na varredura anterior</xhtml>
+          </documentation>
+        </variable>
+        <variable name="POS_A">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0.0 = recuado, 1.0 = avançado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="POS_B">
+          <type>
+            <REAL />
+          </type>
+        </variable>
+        <variable name="VA_AVANCA">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> última posição da válvula do A</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VB_AVANCA">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> última posição da válvula do B</xhtml>
+          </documentation>
+        </variable>
+        <variable name="ATIVA">
+          <type>
+            <BOOL />
+          </type>
+          <initialValue>
+            <simpleValue value="TRUE" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = sensores simulados e saídas físicas bloqueadas</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TRAVA_A">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> cilindro A travado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TRAVA_B">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> cilindro B travado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P1_PRESO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P1 sempre ligado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P2_PRESO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P2 sempre ligado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P3_PRESO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P3 sempre ligado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P4_PRESO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P4 sempre ligado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P1_MORTO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P1 sem sinal</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P2_MORTO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P2 sem sinal</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P3_MORTO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P3 sem sinal</xhtml>
+          </documentation>
+        </variable>
+        <variable name="P4_MORTO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> P4 sem sinal</xhtml>
+          </documentation>
+        </variable>
+        <variable name="S3_ROMPIDO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> fio do S3 rompido</xhtml>
+          </documentation>
+        </variable>
+        <variable name="RELE_COLADO">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> contato do relé de segurança colado</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">// Só para simulação. As falhas são ligadas pela lista de variáveis, não pelas telas.
+{attribute 'qualified_only'}
+VAR_GLOBAL RETAIN
+	INICIADO : BOOL;  // o modelo já partiu uma vez
+	HIDR_ANT : BOOL;  // circuito na varredura anterior
+	POS_A : REAL;  // 0.0 = recuado, 1.0 = avançado
+	POS_B : REAL;
+	VA_AVANCA : BOOL;  // última posição da válvula do A
+	VB_AVANCA : BOOL;  // última posição da válvula do B
+END_VAR
+VAR_GLOBAL
+	ATIVA : BOOL := TRUE;  // TRUE = sensores simulados e saídas físicas bloqueadas
+	TRAVA_A : BOOL;  // cilindro A travado
+	TRAVA_B : BOOL;  // cilindro B travado
+	P1_PRESO : BOOL;  // P1 sempre ligado
+	P2_PRESO : BOOL;  // P2 sempre ligado
+	P3_PRESO : BOOL;  // P3 sempre ligado
+	P4_PRESO : BOOL;  // P4 sempre ligado
+	P1_MORTO : BOOL;  // P1 sem sinal
+	P2_MORTO : BOOL;  // P2 sem sinal
+	P3_MORTO : BOOL;  // P3 sem sinal
+	P4_MORTO : BOOL;  // P4 sem sinal
+	S3_ROMPIDO : BOOL;  // fio do S3 rompido
+	RELE_COLADO : BOOL;  // contato do relé de segurança colado
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/mixedattrsvarlist" handleUnknown="implementation">
+            <MixedAttrsVarList>
+              <globalVars name="SIM" retain="true">
+                <variable name="INICIADO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> o modelo já partiu uma vez</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="HIDR_ANT">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> circuito na varredura anterior</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="POS_A">
+                  <type>
+                    <REAL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0.0 = recuado, 1.0 = avançado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="POS_B">
+                  <type>
+                    <REAL />
+                  </type>
+                </variable>
+                <variable name="VA_AVANCA">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> última posição da válvula do A</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="VB_AVANCA">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> última posição da válvula do B</xhtml>
+                  </documentation>
+                </variable>
+              </globalVars>
+              <globalVars name="SIM">
+                <variable name="ATIVA">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <initialValue>
+                    <simpleValue value="TRUE" />
+                  </initialValue>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = sensores simulados e saídas físicas bloqueadas</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="TRAVA_A">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> cilindro A travado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="TRAVA_B">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> cilindro B travado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P1_PRESO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P1 sempre ligado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P2_PRESO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P2 sempre ligado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P3_PRESO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P3 sempre ligado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P4_PRESO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P4 sempre ligado</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P1_MORTO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P1 sem sinal</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P2_MORTO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P2 sem sinal</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P3_MORTO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P3 sem sinal</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="P4_MORTO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> P4 sem sinal</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="S3_ROMPIDO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> fio do S3 rompido</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="RELE_COLADO">
+                  <type>
+                    <BOOL />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> contato do relé de segurança colado</xhtml>
+                  </documentation>
+                </variable>
+              </globalVars>
+            </MixedAttrsVarList>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Só para simulação. As falhas são ligadas pela lista de variáveis, não pelas telas.</xhtml>
+        </documentation>
+      </globalVars>
+    </data>
+  </addData>
+</project>

@@ -1,0 +1,3888 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 3" creationDateTime="2027-01-01T13:25:25.8880675" />
+  <contentHeader name="Projeto 1 - V4 CODESYS + E3.project" modificationDateTime="2027-01-01T12:47:53.961821">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <inputVars>
+            <variable name="B_START">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Botao Liga (Painel)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="B_STOP">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Botao Desliga (Painel) - TRUE quando pressionado</xhtml>
+              </documentation>
+            </variable>
+            <variable name="B_ACK">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V2: Botao Reconhece alarmes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AUTO">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V2: Seletor Automatico (TRUE) / Manual (FALSE)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CMD_FV">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V2: Comando manual da valvula FV-102</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CMD_AE">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V2: Comando manual do aquecedor AE-001</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CMD_B">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> V2: Comando manual da bomba B001</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LSH_101">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Chave de Nivel Alto (Seguranca do Tanque)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LSL_101">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Chave de Nivel Baixo 1</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LSL_102">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Chave de Nivel Baixo 2 (Interlock do Aquecedor)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LT_101">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sinal bruto do Transmissor de Nivel</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_102">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sinal bruto do Transmissor de Temperatura</xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <localVars>
+            <variable name="LT_101_PV">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nivel processado (0.0 a 100.0 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_102_PV">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperatura processada (0.0 a 100.0 graus C)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FALHA_LT">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Falha do transmissor de nivel (sinal &lt; faixa valida)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FALHA_TT">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Falha do transmissor de temperatura</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_ALTA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperatura &gt;= limite de sobretemperatura</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ALM_SOBRETEMP">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarme com memoria: sobretemperatura</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ALARME">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarme geral (qualquer causa) - desarma o sistema</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FV_AUTO">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pedido automatico da FV-102</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AE_AUTO">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pedido automatico do AE-001</xhtml>
+              </documentation>
+            </variable>
+            <variable name="B_AUTO">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pedido automatico da B001</xhtml>
+              </documentation>
+            </variable>
+            <variable name="M_SISTEMA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Flag do Sistema Ligado/Em Marcha</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LED_SISTEMA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sinalizador de Sistema Ligado</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LED_FV_102">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sinalizador da Valvula Solenoide</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LED_AE_001">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sinalizador do Aquecedor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LED_B001">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sinalizador da Bomba</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FV_102">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Valvula Solenoide de Enchimento</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AE_001">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Elemento de Aquecimento (Resistencia)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="B001">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Bomba de Drenagem/Esvaziamento</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ALM_SENSOR">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarme com memoria: falha de transmissor (TT-102 ou LT-101)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tFalha">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TON do alarme de sensor</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD2-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="3" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 1: escalona o sinal bruto do LT-101 (contagens) para o nivel do T1 em % (0-100) com o FC_Scale</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="4">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>LT_101</expression>
+            </inVariable>
+            <inVariable localId="6">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.LT_RAW_MIN</expression>
+            </inVariable>
+            <inVariable localId="7">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.LT_RAW_MAX</expression>
+            </inVariable>
+            <inVariable localId="8">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.LT_ENG_MIN</expression>
+            </inVariable>
+            <inVariable localId="9">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.LT_ENG_MAX</expression>
+            </inVariable>
+            <block localId="5" typeName="FC_Scale">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="raw">
+                  <connectionPointIn>
+                    <connection refLocalId="4" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="rawMin">
+                  <connectionPointIn>
+                    <connection refLocalId="6" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="rawMax">
+                  <connectionPointIn>
+                    <connection refLocalId="7" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="engMin">
+                  <connectionPointIn>
+                    <connection refLocalId="8" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="engMax">
+                  <connectionPointIn>
+                    <connection refLocalId="9" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">function</CallType>
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="10">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="5" formalParameter="" />
+              </connectionPointIn>
+              <expression>LT_101_PV</expression>
+            </outVariable>
+            <comment localId="13" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="12">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 2: escalona o sinal bruto do TT-102 (contagens) para a temperatura do T2 em graus C (0-100) com o FC_Scale</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="14">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TT_102</expression>
+            </inVariable>
+            <inVariable localId="16">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.TT_RAW_MIN</expression>
+            </inVariable>
+            <inVariable localId="17">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.TT_RAW_MAX</expression>
+            </inVariable>
+            <inVariable localId="18">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.TT_ENG_MIN</expression>
+            </inVariable>
+            <inVariable localId="19">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.TT_ENG_MAX</expression>
+            </inVariable>
+            <block localId="15" typeName="FC_Scale">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="raw">
+                  <connectionPointIn>
+                    <connection refLocalId="14" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="rawMin">
+                  <connectionPointIn>
+                    <connection refLocalId="16" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="rawMax">
+                  <connectionPointIn>
+                    <connection refLocalId="17" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="engMin">
+                  <connectionPointIn>
+                    <connection refLocalId="18" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="engMax">
+                  <connectionPointIn>
+                    <connection refLocalId="19" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">function</CallType>
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="20">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" formalParameter="" />
+              </connectionPointIn>
+              <expression>TT_102_PV</expression>
+            </outVariable>
+            <comment localId="23" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="22">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 3: FALHA_LT = TRUE quando o sinal bruto do LT-101 cai abaixo do limite de falha (fio rompido / transmissor sem sinal)</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="25">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>LT_101</expression>
+            </inVariable>
+            <inVariable localId="26">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.RAW_FALHA_MIN</expression>
+            </inVariable>
+            <block localId="24" typeName="LT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="25" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="26" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+            </block>
+            <coil localId="27">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="24" formalParameter="" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>FALHA_LT</variable>
+            </coil>
+            <comment localId="30" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="29">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 4: FALHA_TT = TRUE quando o sinal bruto do TT-102 cai abaixo do limite de falha (fio rompido / transmissor sem sinal)</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="32">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TT_102</expression>
+            </inVariable>
+            <inVariable localId="33">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>GVL.RAW_FALHA_MIN</expression>
+            </inVariable>
+            <block localId="31" typeName="LT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="32" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="33" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+            </block>
+            <coil localId="34">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="31" formalParameter="" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>FALHA_TT</variable>
+            </coil>
+            <comment localId="37" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="36">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 5: TT_ALTA = TRUE quando a temperatura do T2 chega a 15 % acima do setpoint (limite de desarme = SP x 1,15, calculado em PRG_Sequenciador.TT_SP_DESARME; percentual em GVL.TEMP_DESARME_PCT)</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="39">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>TT_102_PV</expression>
+            </inVariable>
+            <inVariable localId="40">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>PRG_Sequenciador.TT_SP_DESARME</expression>
+            </inVariable>
+            <block localId="38" typeName="GE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="EN">
+                  <connectionPointIn>
+                    <connection refLocalId="0" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="39" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="">
+                  <connectionPointIn>
+                    <connection refLocalId="40" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+            </block>
+            <coil localId="41">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="38" formalParameter="" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>TT_ALTA</variable>
+            </coil>
+            <comment localId="44" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="43">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 6: se TT_ALTA ocorrer, liga (SET) o ALM_SOBRETEMP com memoria. O alarme permanece mesmo que a temperatura caia</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="45">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>TT_ALTA</variable>
+            </contact>
+            <coil localId="46" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="45" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALM_SOBRETEMP</variable>
+            </coil>
+            <comment localId="49" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="48">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 7: se TT-102 ou LT-101 estiver em falha por mais de 0,5 s (TON, filtro de ruido/partida), liga (SET) o ALM_SENSOR com memoria</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <inVariable localId="50">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>FALHA_TT OR FALHA_LT</expression>
+            </inVariable>
+            <inVariable localId="52">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>T#500MS</expression>
+            </inVariable>
+            <block localId="51" typeName="TON" instanceName="tFalha">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <connection refLocalId="50" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <connection refLocalId="52" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+                <variable formalParameter="ET">
+                  <connectionPointOut>
+                    <expression />
+                  </connectionPointOut>
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+              </addData>
+            </block>
+            <coil localId="54" storage="set">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="51" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALM_SENSOR</variable>
+            </coil>
+            <comment localId="57" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 8: ALARME geral = falha de sensor memorizada OU sobretemperatura memorizada. Desarma o sistema e as saidas (usado nas redes 11 a 17)</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="56">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="59">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALM_SENSOR</variable>
+            </contact>
+            <contact localId="60">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALM_SOBRETEMP</variable>
+            </contact>
+            <coil localId="61">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="59" />
+                <connection refLocalId="60" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALARME</variable>
+            </coil>
+            <vendorElement localId="58">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="59" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="60" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="64" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="63">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 9: RECONHECE limpa (RESET) a sobretemperatura memorizada, mas so depois que a temperatura voltou abaixo do limite</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="65">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_ACK</variable>
+            </contact>
+            <contact localId="66" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="65" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>TT_ALTA</variable>
+            </contact>
+            <coil localId="67" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="66" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALM_SOBRETEMP</variable>
+            </coil>
+            <comment localId="70" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="69">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 10: RECONHECE limpa (RESET) a falha de sensor memorizada. Se a falha ainda existir, a rede 7 a liga de novo no ciclo seguinte, antes do ALARME geral</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="71">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_ACK</variable>
+            </contact>
+            <coil localId="72" storage="reset">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="71" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALM_SENSOR</variable>
+            </coil>
+            <comment localId="75" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="74">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 11: sistema ligado (selo). LIGA vale so na borda de subida; M_SISTEMA mantem; DESLIGA (NF) e ALARME geral (NF) desligam. Acende o LED de sistema ligado</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="77" edge="rising">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_START</variable>
+            </contact>
+            <contact localId="78">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <contact localId="79" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="77" />
+                <connection refLocalId="78" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_STOP</variable>
+            </contact>
+            <contact localId="80" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="79" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALARME</variable>
+            </contact>
+            <coil localId="82">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="80" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </coil>
+            <coil localId="83">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="80" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LED_SISTEMA</variable>
+            </coil>
+            <vendorElement localId="76">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="77" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="78" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="86" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="85">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 12: FV_AUTO = pedido de abertura da FV-102 vindo do sequenciador, valido somente com o sistema ligado</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="87">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PRG_Sequenciador.FV_QUER</variable>
+            </contact>
+            <contact localId="88">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="87" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <coil localId="89">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="88" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>FV_AUTO</variable>
+            </coil>
+            <comment localId="92" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="91">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 13: valvula FV-102. Em AUTO segue o pedido do sequenciador (FV_AUTO); em MANUAL segue CMD_FV. Exige sistema ligado (M_SISTEMA), nivel no T1 (LSL-101) e sem ALARME</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="94">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="95">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>CMD_FV</variable>
+            </contact>
+            <contact localId="97" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="94" />
+                <connection refLocalId="95" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="98">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="94" />
+                <connection refLocalId="95" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>FV_AUTO</variable>
+            </contact>
+            <contact localId="99">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="97" />
+                <connection refLocalId="98" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <contact localId="100">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="99" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LSL_101</variable>
+            </contact>
+            <contact localId="101" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="100" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALARME</variable>
+            </contact>
+            <coil localId="103">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="101" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LED_FV_102</variable>
+            </coil>
+            <coil localId="104">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="101" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>FV_102</variable>
+            </coil>
+            <vendorElement localId="93">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="94" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="95" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="107" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 14: AE_AUTO = pedido de aquecimento do sequenciador, valido somente com o sistema ligado e em modo AUTO</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="106">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="108">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PRG_Sequenciador.AQ_LIGA</variable>
+            </contact>
+            <contact localId="109">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="108" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <contact localId="110">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="109" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <coil localId="111">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="110" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AE_AUTO</variable>
+            </coil>
+            <comment localId="114" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="113">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 15: aquecedor AE-001. Em AUTO segue o pedido do sequenciador (AE_AUTO); em MANUAL segue CMD_AE. Exige sistema ligado (M_SISTEMA), agua sobre a resistencia (LSL-102) e sem ALARME</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="116">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="117">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>CMD_AE</variable>
+            </contact>
+            <contact localId="119" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="116" />
+                <connection refLocalId="117" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="120">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="116" />
+                <connection refLocalId="117" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AE_AUTO</variable>
+            </contact>
+            <contact localId="121">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="119" />
+                <connection refLocalId="120" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <contact localId="122">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="121" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LSL_102</variable>
+            </contact>
+            <contact localId="123" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="122" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALARME</variable>
+            </contact>
+            <coil localId="125">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="123" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LED_AE_001</variable>
+            </coil>
+            <coil localId="126">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="123" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AE_001</variable>
+            </coil>
+            <vendorElement localId="115">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="116" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="117" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="129" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="128">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 16: B_AUTO = pedido de bomba do sequenciador, valido somente com o sistema ligado e em modo AUTO</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="130">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PRG_Sequenciador.B_QUER</variable>
+            </contact>
+            <contact localId="131">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="130" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="132">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="131" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <coil localId="133">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="132" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_AUTO</variable>
+            </coil>
+            <comment localId="136" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Rede 17: bomba B001 (comando de marcha do inversor). Em AUTO segue B_AUTO; em MANUAL segue CMD_B. Exige sistema ligado (M_SISTEMA), agua no T2 (LSL-102), inversor sem falha, T1 abaixo do nivel alto (LSH-101) e sem ALARME</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="135">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="138">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="139">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>CMD_B</variable>
+            </contact>
+            <contact localId="141" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="138" />
+                <connection refLocalId="139" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>AUTO</variable>
+            </contact>
+            <contact localId="142">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="138" />
+                <connection refLocalId="139" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B_AUTO</variable>
+            </contact>
+            <contact localId="143">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="141" />
+                <connection refLocalId="142" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>M_SISTEMA</variable>
+            </contact>
+            <contact localId="144">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="143" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LSL_102</variable>
+            </contact>
+            <contact localId="145" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="144" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PRG_Plant.fbVFD.bFalha</variable>
+            </contact>
+            <contact localId="146" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="145" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LSH_101</variable>
+            </contact>
+            <contact localId="147" negated="true">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="146" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>ALARME</variable>
+            </contact>
+            <coil localId="149">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="147" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>LED_B001</variable>
+            </coil>
+            <coil localId="150">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="147" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>B001</variable>
+            </coil>
+            <vendorElement localId="137">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ParallelBranch</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/ldparallelbranch" handleUnknown="implementation">
+                  <ParallelBranch mode="sce" xmlns="">
+                    <BranchInput>
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                    </BranchInput>
+                    <BranchTrees>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="138" />
+                        </connectionPointIn>
+                      </Tree>
+                      <Tree>
+                        <connectionPointIn>
+                          <connection refLocalId="139" />
+                        </connectionPointIn>
+                      </Tree>
+                    </BranchTrees>
+                  </ParallelBranch>
+                </data>
+              </addData>
+            </vendorElement>
+            <rightPowerRail localId="2147483647">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>3f345027-d48d-45a0-bc89-6fbe94ce46da</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FC_Scale" pouType="function">
+        <interface>
+          <returnType>
+            <REAL />
+          </returnType>
+          <inputVars>
+            <variable name="raw">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor bruto lido da entrada analogica</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rawMin">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor bruto correspondente a engMin</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rawMax">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor bruto correspondente a engMax</xhtml>
+              </documentation>
+            </variable>
+            <variable name="engMin">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> limite inferior da escala de engenharia</xhtml>
+              </documentation>
+            </variable>
+            <variable name="engMax">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> limite superior da escala de engenharia</xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <localVars>
+            <variable name="span">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> amplitude da faixa bruta (rawMax - rawMin)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="res">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> resultado em unidade de engenharia, antes da saturacao</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">span := INT_TO_REAL(rawMax) - INT_TO_REAL(rawMin);   // calcula a amplitude da faixa bruta
+
+IF span = 0.0 THEN                                   // faixa invalida (divisao por zero)
+    FC_Scale := engMin;                              // devolve o limite inferior por seguranca
+    RETURN;                                          // encerra a funcao
+END_IF
+
+// regra de tres: posicao do valor bruto dentro da faixa, aplicada a faixa de engenharia
+res := engMin + (INT_TO_REAL(raw) - INT_TO_REAL(rawMin)) * (engMax - engMin) / span;
+
+// Saturacao dentro da faixa de engenharia (funciona tambem se engMax &lt; engMin)
+IF engMax &gt;= engMin THEN                             // escala crescente
+    IF res &lt; engMin THEN res := engMin; END_IF       // nao passa do minimo
+    IF res &gt; engMax THEN res := engMax; END_IF       // nao passa do maximo
+ELSE                                                 // escala invertida
+    IF res &gt; engMin THEN res := engMin; END_IF       // limite superior e engMin
+    IF res &lt; engMax THEN res := engMax; END_IF       // limite inferior e engMax
+END_IF
+
+FC_Scale := res;                                     // devolve o valor escalonado e saturado</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>727b4356-d1a8-475f-8fbd-a77928559cf3</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Plant" pouType="program">
+        <interface>
+          <localVars constant="true">
+            <variable name="H1_INIT">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nível inicial T1 (%): toda a água começa no T1</xhtml>
+              </documentation>
+            </variable>
+            <variable name="H2_INIT">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nível inicial T2 (%) - H1_INIT + H2_INIT = 100 (volume total)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="VFD_T_ACEL">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rampa de aceleração 0-100 % (s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="VFD_T_DESACEL">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Rampa de desaceleração 100-0 % (s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="VFD_F_MAX">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Frequência máxima (Hz)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="K_VALVE">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.5657" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Coeficiente da FV-102 (gravidade): equilíbrio em H1=(K_PUMP/K_VALVE)^2 = 50 % com bomba a 100 %</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+          <localVars>
+            <variable name="SIM_SPEED">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fator de aceleração da simulação</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CYCLE_S">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.02" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Ciclo da MainTask em s (conferir com a tarefa)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="RESET_SIM">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pulso: volta ao estado inicial</xhtml>
+              </documentation>
+            </variable>
+            <variable name="HV_101_ABERTURA">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Válvula manual HV-101 (0-100 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="K_PUMP">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="4.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Vazão da B001 a 100 % (%nível/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="HEAT_RATE">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.5" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Aquecimento da AE-001 (°C/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LOSS">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.01" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Perda térmica para o ambiente (1/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="T_AMB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="25.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperatura ambiente (°C)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="H_T1">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nível do tanque T1 (%)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="H_T2">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Nível do tanque T2 (%)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TEMP_T1">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="25.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperatura da água do T1 (°C) - esquenta quando a bomba envia água quente do T2</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TEMP_T2">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="25.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperatura da água em T2 (°C)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Q_PUMP">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Vazão T2-&gt;T1 (%/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Q_VALVE">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Vazão T1-&gt;T2 (%/s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="sLSL101">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> chave de nível baixo do T1 (TRUE = água presente)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="sLSH101">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> chave de nível alto do T1 (TRUE = nível alto)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="sLSL102">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> chave de nível baixo do T2 (TRUE = água suficiente)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="dtS">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> tempo simulado deste ciclo (s) = ciclo x fator de aceleração</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rawSpan">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> amplitude da faixa bruta do transmissor (contagens)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="MODO_MANUAL">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: sensores definidos pelo operador</xhtml>
+              </documentation>
+            </variable>
+            <variable name="MAN_LSL101">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSL-101 (TRUE = água presente)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="MAN_LSH101">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSH-101 (TRUE = nível alto)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="MAN_LSL102">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSL-102 (TRUE = água presente)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_SISTEMA">
+              <type>
+                <string length="18" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto: sistema ligado/desligado</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_MODO">
+              <type>
+                <string length="30" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto: modo auto/manual</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_FV">
+              <type>
+                <string length="30" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto: estado da FV-102</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_AE">
+              <type>
+                <string length="30" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto: estado do aquecedor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_B">
+              <type>
+                <string length="30" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto: estado da bomba</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_SENS">
+              <type>
+                <string length="30" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto: sensores em automático/manual</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SIS_DESL">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> sistema desligado (destaque do botão DESLIGA)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SIM_FALHA_LT">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: LT-101 entrega sinal fora da faixa</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SIM_FALHA_TT">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: TT-102 entrega sinal fora da faixa</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fbVFD">
+              <type>
+                <derived name="FB_Optidrive_Sim" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Inversor simulado (Optidrive E3) que aciona a bomba B001 ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="REF_VEL">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Referência de velocidade do inversor (%) - ajustável no visu</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SIM_FALHA_VFD">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: injeta falha do inversor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="VEL_MAX">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: velocidade em 100 % (destaque verde na tela)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FREQ_MAX">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: frequência em 50 Hz (destaque verde na tela)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="COR_VEL">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FFE1E1E1" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> cor de preenchimento de Vel (cinza; verde no máximo)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="COR_FREQ">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FFE1E1E1" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> cor de preenchimento de Freq</xhtml>
+              </documentation>
+            </variable>
+            <variable name="sInitSim">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE depois da primeira varredura</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pSim">
+              <type>
+                <WORD />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior de cmdSim</xhtml>
+              </documentation>
+            </variable>
+            <variable name="codSim">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> código do comando (cmdSim MOD 100)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="H1_ant">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> nível T1 antes do forçamento (%)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="H2_ant">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> nível T2 antes do forçamento (%)</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">REF_VEL := PRG_Sequenciador.VEL_REF;   // referência do inversor definida pelo sequenciador (por rodada)
+dtS := CYCLE_S * SIM_SPEED;            // tempo simulado de cada ciclo (permite acelerar a simulação)
+
+IF RESET_SIM THEN                      // pedido de reinício da simulação
+    H_T1 := H1_INIT;                   // T1 volta cheio
+    H_T2 := H2_INIT;                   // T2 volta vazio
+    TEMP_T2 := T_AMB;                  // água do T2 na temperatura ambiente
+    TEMP_T1 := T_AMB;                  // água do T1 na temperatura ambiente
+    RESET_SIM := FALSE;                // consome o pulso
+END_IF
+
+// --- Inversor simulado: a saída B001 do CLP é o comando de marcha; a vazão segue a velocidade real ---
+fbVFD(bRun := PLC_PRG.B001, bReset := PLC_PRG.B_ACK, bFalhaSim := SIM_FALHA_VFD,
+      rRefPct := REF_VEL, rDt := dtS, rTAcel := VFD_T_ACEL, rTDesacel := VFD_T_DESACEL,
+      rFreqMax := VFD_F_MAX);
+
+// SENS MAN. só vale em MANUAL com o sistema ligado, igual aos comandos CMD_*; fora disso volta para SENS AUTO
+IF PLC_PRG.AUTO OR NOT PLC_PRG.M_SISTEMA THEN MODO_MANUAL := FALSE; END_IF
+	  
+IF NOT MODO_MANUAL THEN                // sensores no modo automático: a planta é calculada
+// --- Vazões ---
+Q_PUMP := 0.0;                         // sem vazão da bomba por padrão
+IF (H_T2 &gt; 0.0) AND (H_T1 &lt; 100.0) THEN   // há água no T2 e espaço no T1
+    // vazão proporcional à velocidade real do inversor e à abertura da HV-101
+    Q_PUMP := K_PUMP * (fbVFD.rVelPct / 100.0) * LIMIT(0.0, HV_101_ABERTURA, 100.0) / 100.0;
+END_IF
+
+Q_VALVE := 0.0;                        // sem vazão da válvula por padrão
+IF PLC_PRG.FV_102 AND (H_T1 &gt; 0.0) AND (H_T2 &lt; 100.0) THEN   // válvula aberta, água no T1 e espaço no T2
+    Q_VALVE := K_VALVE * SQRT(H_T1);   // vazão por gravidade proporcional à raiz do nível do T1
+END_IF
+
+// --- Mistura de temperatura: a água que entra num tanque se mistura com a que já está nele ---
+// FV (gravidade): água do T1 entra no T2; bomba: água do T2 entra no T1
+TEMP_T2 := TEMP_T2 + Q_VALVE * dtS / MAX(H_T2 + Q_VALVE * dtS, 1.0) * (TEMP_T1 - TEMP_T2);   // T2 recebe água do T1
+TEMP_T1 := TEMP_T1 + Q_PUMP * dtS / MAX(H_T1 + Q_PUMP * dtS, 1.0) * (TEMP_T2 - TEMP_T1);     // T1 recebe água do T2
+TEMP_T1 := LIMIT(0.0, TEMP_T1 - LOSS * (TEMP_T1 - T_AMB) * dtS, 100.0);   // T1 perde calor para o ambiente
+
+// --- Balanço de massa (tanques de mesma área) ---
+H_T1 := LIMIT(0.0, H_T1 + (Q_PUMP - Q_VALVE) * dtS, 100.0);   // T1 ganha da bomba e perde pela válvula
+H_T2 := LIMIT(0.0, H_T2 + (Q_VALVE - Q_PUMP) * dtS, 100.0);   // T2 ganha pela válvula e perde para a bomba
+
+// --- Temperatura em T2 (aquecedor só aquece com água sobre a resistência) ---
+IF PLC_PRG.AE_001 AND sLSL102 THEN     // aquecedor ligado e resistência coberta pela água
+    TEMP_T2 := TEMP_T2 + HEAT_RATE * dtS;   // aquece o T2
+END_IF
+TEMP_T2 := LIMIT(0.0, TEMP_T2 - LOSS * (TEMP_T2 - T_AMB) * dtS, 100.0);   // T2 perde calor para o ambiente
+
+// --- Chaves de nível com histerese ---
+IF H_T1 &gt; 10.0 THEN sLSL101 := TRUE; ELSIF H_T1 &lt; 8.0 THEN sLSL101 := FALSE; END_IF     // LSL-101: liga &gt;10 %, desliga &lt;8 %
+IF H_T1 &gt;= 97.0 THEN sLSH101 := TRUE; ELSIF H_T1 &lt; 95.0 THEN sLSH101 := FALSE; END_IF   // LSH-101: liga &gt;=97 %, desliga &lt;95 %
+// LSL-102 fica acima da resistência: só indica água suficiente a partir de ~20 % do T2
+IF H_T2 &gt; 20.0 THEN sLSL102 := TRUE; ELSIF H_T2 &lt; 18.0 THEN sLSL102 := FALSE; END_IF    // LSL-102: liga &gt;20 %, desliga &lt;18 %
+// Os botões de sensores da tela (MAN_*) acompanham o estado real das chaves (leitura);
+// ao passar para SENS MAN. eles partem do estado atual e podem ser alternados pelo operador
+MAN_LSL101 := sLSL101;                 // espelha a chave LSL-101 na tela
+MAN_LSH101 := sLSH101;                 // espelha a chave LSH-101 na tela
+MAN_LSL102 := sLSL102;                 // espelha a chave LSL-102 na tela
+ELSE
+    // Modo manual: chaves vêm dos botões; H_T1 e TEMP_T2 são digitados pelo operador
+    sLSL101 := MAN_LSL101;             // chave LSL-101 definida pelo operador
+    sLSH101 := MAN_LSH101;             // chave LSH-101 definida pelo operador
+    sLSL102 := MAN_LSL102;             // chave LSL-102 definida pelo operador
+    H_T1 := LIMIT(0.0, H_T1, 100.0);   // mantém o nível digitado dentro de 0-100 %
+    TEMP_T2 := LIMIT(0.0, TEMP_T2, 100.0);   // mantém a temperatura digitada dentro de 0-100 °C
+END_IF
+
+// --- Comandos de simulação do E3 (cada MUDANÇA de GVL_MB.cmdSim = um comando) ---
+// código: 1..4 nível T1 = 5/30/60/95 %; 5..8 temperatura T2 = 25/40/60/90 °C;
+//         9 alterna falha LT-101; 10 alterna falha TT-102; 11 reinicia a simulação
+H1_ant := H_T1;   // níveis antes de qualquer forçamento (para conservar a água)
+H2_ant := H_T2;
+IF NOT sInitSim THEN                   // primeira varredura
+    pSim := GVL_MB.cmdSim;      // primeira varredura: assume o valor atual (evita comando falso)
+    sInitSim := TRUE;                  // não repete
+END_IF
+IF GVL_MB.cmdSim &lt;&gt; pSim THEN          // o E3 enviou um novo comando
+    pSim := GVL_MB.cmdSim;             // guarda o valor para detectar o próximo
+    codSim := WORD_TO_INT(GVL_MB.cmdSim MOD 100);   // MOD na WORD (sem sinal): evita codigo negativo se cmdSim &gt; 32767
+    CASE codSim OF
+        1: H_T1 := 5.0;                // nível do T1 = 5 %
+        2: H_T1 := 30.0;               // nível do T1 = 30 %
+        3: H_T1 := 60.0;               // nível do T1 = 60 %
+        4: H_T1 := 95.0;               // nível do T1 = 95 %
+        5: TEMP_T2 := 25.0;            // temperatura do T2 = 25 °C
+        6: TEMP_T2 := 40.0;            // temperatura do T2 = 40 °C
+        7: TEMP_T2 := 60.0;            // temperatura do T2 = 60 °C
+        8: TEMP_T2 := 90.0;            // temperatura do T2 = 90 °C
+        9: SIM_FALHA_LT := NOT SIM_FALHA_LT;   // alterna a falha do LT-101
+        10: SIM_FALHA_TT := NOT SIM_FALHA_TT;  // alterna a falha do TT-102
+        11: RESET_SIM := TRUE; SIM_FALHA_LT := FALSE; SIM_FALHA_TT := FALSE; SIM_FALHA_VFD := FALSE;   // reinicia tudo
+    END_CASE
+END_IF
+
+// Conservação de água: forçar o T1 a ENCHER tira a água do T2 (só enche com a água disponível);
+// forçar o T1 a ESVAZIAR só perde água (vazamento) - o T2 nunca ganha água sozinho.
+IF NOT MODO_MANUAL AND (H_T1 &gt; H1_ant) THEN       // T1 foi forçado a encher
+    H_T1 := MIN(H_T1, H1_ant + H2_ant);           // limita à água total disponível
+    H_T2 := LIMIT(0.0, H2_ant - (H_T1 - H1_ant), 100.0);   // retira do T2 o que entrou no T1
+END_IF
+
+// --- Entradas digitais do CLP geradas pelas chaves simuladas ---
+PLC_PRG.LSL_101 := sLSL101;            // entrega LSL-101 ao controle
+PLC_PRG.LSH_101 := sLSH101;            // entrega LSH-101 ao controle
+PLC_PRG.LSL_102 := sLSL102;            // entrega LSL-102 ao controle
+
+// --- Sinais analógicos brutos (inverso do FC_Scale, usando a faixa da GVL) ---
+rawSpan := INT_TO_REAL(GVL.LT_RAW_MAX) - INT_TO_REAL(GVL.LT_RAW_MIN);   // amplitude bruta do LT-101
+// converte o nível (%) em contagens do transmissor e entrega ao controle
+PLC_PRG.LT_101 := REAL_TO_INT(INT_TO_REAL(GVL.LT_RAW_MIN) + (H_T1 - GVL.LT_ENG_MIN) / (GVL.LT_ENG_MAX - GVL.LT_ENG_MIN) * rawSpan);
+
+rawSpan := INT_TO_REAL(GVL.TT_RAW_MAX) - INT_TO_REAL(GVL.TT_RAW_MIN);   // amplitude bruta do TT-102
+// converte a temperatura (°C) em contagens do transmissor e entrega ao controle
+PLC_PRG.TT_102 := REAL_TO_INT(INT_TO_REAL(GVL.TT_RAW_MIN) + (TEMP_T2 - GVL.TT_ENG_MIN) / (GVL.TT_ENG_MAX - GVL.TT_ENG_MIN) * rawSpan);
+
+// --- V2: textos de estado para a tela ---
+IF PLC_PRG.M_SISTEMA THEN TXT_SISTEMA := 'SISTEMA: LIGADO'; ELSE TXT_SISTEMA := 'SISTEMA: DESLIGADO'; END_IF   // estado do sistema
+IF PLC_PRG.AUTO THEN TXT_MODO := 'MODO AUTO'; ELSE TXT_MODO := 'MODO MAN.'; END_IF          // modo de operação
+IF MODO_MANUAL THEN TXT_SENS := 'SENS MAN.'; ELSE TXT_SENS := 'SENS AUTO'; END_IF           // modo dos sensores
+IF PLC_PRG.FV_102 THEN TXT_FV := 'FV: ABERTA'; ELSE TXT_FV := 'FV: FECHADA'; END_IF         // estado da válvula
+IF PLC_PRG.AE_001 THEN TXT_AE := 'AE: LIGADO'; ELSE TXT_AE := 'AE: DESLIG.'; END_IF         // estado do aquecedor
+IF PLC_PRG.B001 THEN TXT_B := 'B: LIGADA'; ELSE TXT_B := 'B: DESLIG.'; END_IF               // estado da bomba
+
+// --- Inversor no máximo (100 % / frequência máxima): destaque verde em Vel e Freq ---
+// Verde sempre que o inversor esta acionado (velocidade/frequencia &gt; 0) e sem falha
+VEL_MAX  := (NOT fbVFD.bFalha) AND (fbVFD.rVelPct &gt; 0.1);     // velocidade &gt; 0 e sem falha
+FREQ_MAX := (NOT fbVFD.bFalha) AND (fbVFD.rFreqHz &gt; 0.05);    // frequência &gt; 0 e sem falha
+// Cor do fundo (ARGB; valores simétricos em R/B): cinza padrão, verde claro no máximo
+// Formato da cor (visu CODESYS): 16#AARRGGBB. Verde = RGB 128;255;0 (mesmo das demais caixas)
+IF VEL_MAX THEN COR_VEL := 16#FF80FF00; ELSE COR_VEL := 16#FFE1E1E1; END_IF      // cor do campo Vel
+IF FREQ_MAX THEN COR_FREQ := 16#FF80FF00; ELSE COR_FREQ := 16#FFE1E1E1; END_IF   // cor do campo Freq
+
+// --- V2: sistema desligado (destaque do botao DESLIGA) ---
+SIS_DESL := NOT PLC_PRG.M_SISTEMA;     // TRUE quando o sistema está desligado
+
+// --- V2: falha de sensor (fio rompido) ---
+IF SIM_FALHA_LT THEN PLC_PRG.LT_101 := 0; END_IF   // sinal bruto do LT-101 vai a zero
+IF SIM_FALHA_TT THEN PLC_PRG.TT_102 := 0; END_IF   // sinal bruto do TT-102 vai a zero</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>ed018893-0b4c-44b2-88dc-004b31fc5218</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="MB_Interface" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="bInit">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE depois da primeira varredura</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tStart">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> estendem o pulso de LIGA/DESLIGA/RECONHECE (500 ms)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tStop">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> estendem o pulso de LIGA/DESLIGA/RECONHECE (500 ms)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tAck">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> estendem o pulso de LIGA/DESLIGA/RECONHECE (500 ms)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pStart">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pStop">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pAck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pAuto">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pFV">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pAE">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="pB">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> valor anterior da bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eStart">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eStop">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eAck">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eAuto">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eFV">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eAE">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eB">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> houve mudanca na bobina</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ---- Comandos: cada MUDANCA de valor da bobina (0-&gt;1 ou 1-&gt;0) e um comando ----
+// O E3 inverte a bobina a cada clique; o CLP detecta a mudanca.
+// (O CLP nao consegue limpar a bobina: ela vem do mestre Modbus.)
+IF NOT bInit THEN                                      // so na primeira varredura
+    // assume o valor atual como referencia (evita comando falso na partida)
+    pStart := GVL_MB.cmdStart; pStop := GVL_MB.cmdStop; pAck := GVL_MB.cmdAck;
+    pAuto := GVL_MB.cmdAuto; pFV := GVL_MB.cmdFV; pAE := GVL_MB.cmdAE; pB := GVL_MB.cmdB;
+    bInit := TRUE;                                     // nao repete a inicializacao
+END_IF
+
+// Deteccao de mudanca: compara a bobina atual com a anterior e guarda o valor atual
+eStart := GVL_MB.cmdStart &lt;&gt; pStart;  pStart := GVL_MB.cmdStart;   // LIGA
+eStop  := GVL_MB.cmdStop  &lt;&gt; pStop;   pStop  := GVL_MB.cmdStop;    // DESLIGA
+eAck   := GVL_MB.cmdAck   &lt;&gt; pAck;    pAck   := GVL_MB.cmdAck;     // RECONHECE
+eAuto  := GVL_MB.cmdAuto  &lt;&gt; pAuto;   pAuto  := GVL_MB.cmdAuto;    // AUTO/MANUAL
+eFV    := GVL_MB.cmdFV    &lt;&gt; pFV;     pFV    := GVL_MB.cmdFV;      // valvula FV-102 manual
+eAE    := GVL_MB.cmdAE    &lt;&gt; pAE;     pAE    := GVL_MB.cmdAE;      // aquecedor AE-001 manual
+eB     := GVL_MB.cmdB     &lt;&gt; pB;      pB     := GVL_MB.cmdB;       // bomba B001 manual
+
+// Temporizadores de 500 ms: mantem o pulso ativo por tempo suficiente para o ladder enxergar
+tStart(IN := eStart OR (tStart.IN AND NOT tStart.Q), PT := T#500MS);   // pulso do LIGA
+tStop(IN := eStop OR (tStop.IN AND NOT tStop.Q), PT := T#500MS);       // pulso do DESLIGA
+tAck(IN := eAck OR (tAck.IN AND NOT tAck.Q), PT := T#500MS);           // pulso do RECONHECE
+
+// pulso em B_* so e escrito quando ha comando Modbus ativo (nao sobrescreve a visualizacao)
+IF tStart.IN THEN PLC_PRG.B_START := TRUE; END_IF      // inicia o pulso de LIGA
+IF tStart.Q THEN PLC_PRG.B_START := FALSE; END_IF      // termina o pulso apos 500 ms
+IF tStop.IN THEN PLC_PRG.B_STOP := TRUE; END_IF        // inicia o pulso de DESLIGA
+IF tStop.Q THEN PLC_PRG.B_STOP := FALSE; END_IF        // termina o pulso de DESLIGA
+IF tAck.IN THEN PLC_PRG.B_ACK := TRUE; END_IF          // inicia o pulso de RECONHECE
+IF tAck.Q THEN PLC_PRG.B_ACK := FALSE; END_IF          // termina o pulso de RECONHECE
+
+IF eAuto THEN PLC_PRG.AUTO := NOT PLC_PRG.AUTO; END_IF           // alterna automatico/manual
+IF eFV THEN PLC_PRG.CMD_FV := NOT PLC_PRG.CMD_FV; END_IF         // alterna comando manual da FV-102
+IF eAE THEN PLC_PRG.CMD_AE := NOT PLC_PRG.CMD_AE; END_IF         // alterna comando manual do aquecedor
+IF eB THEN PLC_PRG.CMD_B := NOT PLC_PRG.CMD_B; END_IF            // alterna comando manual da bomba
+
+// Em AUTO os comandos manuais nao valem: zera-os, para a passagem AUTO -&gt; MANUAL comecar tudo desligado
+// (cliques em AUTO, vindos do E3 ou da visualizacao, tambem sao descartados aqui)
+IF PLC_PRG.AUTO OR NOT PLC_PRG.M_SISTEMA THEN          // com o sistema desligado o comando manual nao fica armado
+    PLC_PRG.CMD_FV := FALSE;                           // valvula FV-102 manual
+    PLC_PRG.CMD_AE := FALSE;                           // aquecedor AE-001 manual
+    PLC_PRG.CMD_B  := FALSE;                           // bomba B001 manual
+END_IF
+
+// ---- Estados para o E3 (entradas discretas Modbus) ----
+GVL_MB.stSistema := PLC_PRG.M_SISTEMA;        // 0: sistema ligado
+GVL_MB.stFV      := PLC_PRG.FV_102;           // 1: valvula FV-102 aberta
+GVL_MB.stAE      := PLC_PRG.AE_001;           // 2: aquecedor ligado
+GVL_MB.stB       := PLC_PRG.B001;             // 3: bomba ligada
+GVL_MB.stAlarme  := PLC_PRG.ALARME;           // 4: alarme geral
+GVL_MB.stAlmNiv  := FALSE;   // 5: reservado (alarme de nivel alto removido); mantem o endereco Modbus do E3
+GVL_MB.stAlmTemp := PLC_PRG.ALM_SOBRETEMP;    // 6: alarme de sobretemperatura
+GVL_MB.stFalhaLT := PLC_PRG.FALHA_LT;         // 7: falha do transmissor de nivel
+GVL_MB.stFalhaTT := PLC_PRG.FALHA_TT;         // 8: falha do transmissor de temperatura
+GVL_MB.stAuto    := PLC_PRG.AUTO;             // 9: modo automatico
+GVL_MB.stCmdFV   := PLC_PRG.CMD_FV;           // 10: comando manual da FV ativo
+GVL_MB.stCmdAE   := PLC_PRG.CMD_AE;           // 11: comando manual do aquecedor ativo
+GVL_MB.stCmdB    := PLC_PRG.CMD_B;            // 12: comando manual da bomba ativo
+GVL_MB.stLSH101  := PLC_PRG.LSH_101;          // 13: chave de nivel alto T1
+GVL_MB.stLSL101  := PLC_PRG.LSL_101;          // 14: chave de nivel baixo T1
+GVL_MB.stLSL102  := PLC_PRG.LSL_102;          // 15: chave de nivel baixo T2
+
+// ---- Analogicos para o E3 (registradores de entrada) ----
+GVL_MB.wNivelX10 := REAL_TO_WORD(LIMIT(0.0, PLC_PRG.LT_101_PV, 100.0) * 10.0);   // reg 1: nivel % x10 (0-100 %)
+GVL_MB.wTempX10  := REAL_TO_WORD(LIMIT(0.0, PLC_PRG.TT_102_PV, 200.0) * 10.0);   // reg 2: temperatura C x10
+GVL_MB.wLtRaw    := INT_TO_WORD(PLC_PRG.LT_101);                                 // reg 3: LT-101 bruto
+GVL_MB.wTtRaw    := INT_TO_WORD(PLC_PRG.TT_102);                                 // reg 4: TT-102 bruto
+
+// ---- Diagnostico para o E3 (registrador de entrada 5) ----
+// byte baixo = ESTADO do ciclo (0..90); bits 8..12 = falhas (ao vivo, nao retidas)
+GVL_MB.wDiag := INT_TO_WORD(PRG_Sequenciador.ESTADO)                       // byte baixo: passo do ciclo
+    OR SHL(BOOL_TO_WORD(PRG_Plant.fbVFD.bFalha), 8)                        // bit 8: falha do inversor
+    OR SHL(BOOL_TO_WORD(PRG_Sequenciador.ALM_NV_BAIXO), 9)                 // bit 9: nivel baixo no T2
+    OR SHL(BOOL_TO_WORD(PLC_PRG.FALHA_LT), 10)                             // bit 10: falha LT-101
+    OR SHL(BOOL_TO_WORD(PLC_PRG.FALHA_TT OR PRG_Sequenciador.FALHA_TEMP), 11)   // bit 11: falha TT-102 (sem sinal ou leitura travada)
+    OR SHL(BOOL_TO_WORD(PRG_Sequenciador.FALHA_ETAPA), 12);                // bit 12: etapa fora do tempo</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>ced7a77f-5da9-4ce8-afbd-1d7db27def1d</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_Optidrive_Sim" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="bRun">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> comando de marcha (saída B001 do CLP)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bReset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> reset de falha (botão RECONHECE)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bFalhaSim">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> injeta falha do inversor (ensaio)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rRefPct">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> referência de velocidade (% da frequência máxima)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rDt">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> tempo de ciclo simulado (s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rTAcel">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> rampa de aceleração: tempo de 0 a 100 % (s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rTDesacel">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> rampa de desaceleração: tempo de 100 a 0 % (s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rFreqMax">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> frequência máxima (Hz)</xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="rVelPct">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> velocidade real (%)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rFreqHz">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> frequência de saída (Hz)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bFalha">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> inversor em falha (memória)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="iEstado">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0 parado, 1 acelerando, 2 em regime, 3 desacelerando, 4 falha</xhtml>
+              </documentation>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="rAlvo">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> velocidade alvo atual (%): referência se em marcha, 0 se parado/falha</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rPasso">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> variação de velocidade permitida neste ciclo (%)</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// Falha com memória: só sai com reset e sem a falha injetada
+IF bFalhaSim THEN                                    // falha injetada pelo operador
+    bFalha := TRUE;                                  // liga a falha e mantém (memória)
+ELSIF bReset THEN                                    // sem falha injetada, o reset limpa
+    bFalha := FALSE;                                 // apaga a falha
+END_IF
+
+// Velocidade alvo
+IF bRun AND NOT bFalha THEN                          // marcha comandada e inversor sem falha
+    rAlvo := LIMIT(0.0, rRefPct, 100.0);             // alvo = referência limitada a 0-100 %
+ELSE                                                 // parado ou em falha
+    rAlvo := 0.0;                                    // alvo é parar
+END_IF
+
+// Rampas (em falha o inversor também desacelera pela rampa: simplificação)
+IF rVelPct &lt; rAlvo THEN                              // abaixo do alvo: acelera
+    rPasso := 100.0 / MAX(rTAcel, 0.1) * rDt;        // passo por ciclo = 100 % / tempo de rampa * dt
+    rVelPct := MIN(rVelPct + rPasso, rAlvo);         // sobe sem ultrapassar o alvo
+ELSIF rVelPct &gt; rAlvo THEN                           // acima do alvo: desacelera
+    rPasso := 100.0 / MAX(rTDesacel, 0.1) * rDt;     // passo por ciclo da rampa de descida
+    rVelPct := MAX(rVelPct - rPasso, rAlvo);         // desce sem passar do alvo
+END_IF
+
+rFreqHz  := rVelPct / 100.0 * rFreqMax;              // frequência de saída proporcional à velocidade
+
+IF bFalha THEN                                       // estado 4: falha tem prioridade
+    iEstado := 4;
+ELSIF rVelPct &lt; rAlvo THEN                           // estado 1: ainda abaixo do alvo
+    iEstado := 1;
+ELSIF rVelPct &gt; rAlvo THEN                           // estado 3: ainda acima do alvo
+    iEstado := 3;
+ELSIF rVelPct &gt; 0.0 THEN                             // estado 2: no alvo e girando
+    iEstado := 2;
+ELSE                                                 // estado 0: parado
+    iEstado := 0;
+END_IF</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>7c6d7df8-7678-440c-920b-e55ac1ed82ec</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Sequenciador" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="TT_SP_OPER">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="40.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Temperatura ideal na T2 (°C) - ajustada na tela</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TEMPO_RECIRC">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="30.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Espera na recirculacao (s) - ajustada na tela (5 a 30 s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="T_REC_S">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="30" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> idem, em segundos inteiros</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_BANDA_PCT">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="5.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Histerese da temperatura (± % do setpoint)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_SP_BAIXO">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Liga o aquecedor abaixo disto (SP - 5 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_SP_ALTO">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Desliga o aquecedor acima disto (SP + 5 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_SP_DESARME">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Limite de sobretemperatura: desarma o sistema (SP + GVL.TEMP_DESARME_PCT, 15 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT_LIM_NOVO">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Limite de sobretemperatura do setpoint atual (SP + 15 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SINAL_OK">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> sinais do LT-101 e do TT-102 validos (sem falha)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ESTADO">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Passo do ciclo (0 parado)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="K">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Número da rodada de recirculação (0..4)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="P_T1">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="70.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="64.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="58.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="54.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="52.0" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> alvo de nível do T1 ao fim de cada envio da bomba</xhtml>
+              </documentation>
+            </variable>
+            <variable name="F_T2">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="40.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="44.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="47.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="49.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="50.0" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> alvo de nível do T2 ao fim de cada descida por gravidade</xhtml>
+              </documentation>
+            </variable>
+            <variable name="VEL_RND">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="100.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="40.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="30.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="25.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="20.0" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> velocidade do inversor (%) em cada rodada (rodadas menores = ajuste fino)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="VEL_REF">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> referência de velocidade enviada ao inversor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ANT_BOMBA">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> antecipação: a bomba para antes do alvo por causa da rampa de desaceleração</xhtml>
+              </documentation>
+            </variable>
+            <variable name="NIV_T1">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> nível do T1 medido (%)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="NIV_T2">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> nível do T2 (%)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TEMP">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temperatura medida no T2 (°C)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SISTEMA_ON">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> sistema ligado e em modo automático</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TEMP_OK">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temperatura dentro da faixa ideal (&gt;= SP - 5 %)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AQ_LAT">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> histerese do aquecedor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FV_QUER">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pedido de abertura da FV-102</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AQ_QUER">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pedido do aquecedor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="B_QUER">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pedido da bomba</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tEsp30">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temporizador da espera da recirculação (estado 50)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tEsp60">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temporizador da espera de 1 minuto no equilíbrio (estado 90)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FASE_AQUEC">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 1: enchimento inicial, aquecimento e ajuste de temperatura</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FASE_RECIRC">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 2: recirculação (bomba T2-&gt;T1 / gravidade T1-&gt;T2)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FASE_EQUIL">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 3: equilibrado 50/50, aquecedor desligado</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ETAPA_TXT">
+              <type>
+                <string length="80" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto do display da tela: etapa exata do ciclo</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SEG_ESP">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> segundos restantes nas esperas</xhtml>
+              </documentation>
+            </variable>
+            <variable name="RND_TXT">
+              <type>
+                <string length="8" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> número da rodada em texto</xhtml>
+              </documentation>
+            </variable>
+            <variable name="SEG_TXT">
+              <type>
+                <string length="8" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> segundos restantes em texto</xhtml>
+              </documentation>
+            </variable>
+            <variable name="COR_AGUA_T1">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FF00FFFF" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> cor da agua do T1 (ciano frio -&gt; vermelho claro na faixa ideal -&gt; vermelho acima)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="COR_AGUA_T2">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FF00FFFF" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> cor da agua do T2</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ALM_NV_BAIXO">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> alarme: bomba/aquecedor pedidos com T2 sem agua (LSL-102 aberto)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="COR_LSL102">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FFE1E1E1" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> cor do LSL-102: cinza normal; vermelho no alarme de nivel baixo</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TXT_TT">
+              <type>
+                <string length="20" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> texto do display TT-102 (ERROR em falha do sensor)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TT10">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temperatura x10 inteira (para formatar 1 casa decimal)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="COR_TT">
+              <type>
+                <DWORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FFFFFFFF" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> cor do display TT-102: branco fora da faixa; 3 tons de verde na faixa do setpoint</xhtml>
+              </documentation>
+            </variable>
+            <variable name="T1_ROSA_OFF">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> esconde a camada rosa da agua do T1</xhtml>
+              </documentation>
+            </variable>
+            <variable name="T1_VERM_OFF">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> esconde a camada vermelha da agua do T1</xhtml>
+              </documentation>
+            </variable>
+            <variable name="T2_ROSA_OFF">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> esconde a camada rosa da agua do T2</xhtml>
+              </documentation>
+            </variable>
+            <variable name="T2_VERM_OFF">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> esconde a camada vermelha da agua do T2</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AQ_LIGA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pedido do aquecedor entregue ao ladder</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tEtapa">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> supervisao do tempo da etapa</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PT_ETAPA">
+              <type>
+                <TIME />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> prazo da etapa atual</xhtml>
+              </documentation>
+            </variable>
+            <variable name="EST_ANT">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> etapa na varredura anterior</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FALHA_ETAPA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> etapa fora do tempo (memoria, limpa no RECONHECE)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PAUSA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> ciclo congelado (inversor, etapa fora do tempo, falta de agua ou temperatura travada)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tFaltaAgua">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> filtro da falta de agua (1 s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FALTA_AGUA">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> falta de agua no T2 durante o ciclo (memoria, limpa no RECONHECE)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TEMP_REF">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temperatura de referencia para saber se a leitura muda (°C)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tTempFixa">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> tempo com o aquecedor ligado e a leitura parada (60 s)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FALHA_TEMP">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> temperatura nao muda com o aquecedor ligado (memoria, limpa no RECONHECE)</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ---- Setpoint e faixa de histerese ----
+TT_SP_OPER  := LIMIT(30.0, TT_SP_OPER, 70.0);                    // limita o setpoint do operador a 30-70 °C
+TT_SP_BAIXO := TT_SP_OPER * (1.0 - TT_BANDA_PCT / 100.0);        // limite inferior da faixa (SP - 5 %)
+TT_SP_ALTO  := TT_SP_OPER * (1.0 + TT_BANDA_PCT / 100.0);        // limite superior da faixa (SP + 5 %)
+TT_LIM_NOVO := TT_SP_OPER * (1.0 + GVL.TEMP_DESARME_PCT / 100.0);  // limite de sobretemperatura do setpoint atual (SP + 15 %)
+// ao baixar o setpoint com a agua quente, o limite desce junto com a agua (evita desarme falso) e nunca volta a subir:
+// se a temperatura subir de novo antes de entrar na nova faixa, desarma
+IF TT_LIM_NOVO &gt;= TT_SP_DESARME THEN
+    TT_SP_DESARME := TT_LIM_NOVO;                                // setpoint igual ou maior: vale na hora
+ELSIF NOT PLC_PRG.FALHA_TT THEN                                  // com o TT-102 em falha o limite fica parado
+    TT_SP_DESARME := MAX(TT_LIM_NOVO, MIN(TT_SP_DESARME, PLC_PRG.TT_102_PV + TT_LIM_NOVO - TT_SP_OPER));   // usado no alarme do PLC_PRG
+END_IF
+
+// ---- Leituras do processo ----
+NIV_T1 := PLC_PRG.LT_101_PV;                                     // nível do T1 vindo do transmissor escalonado
+NIV_T2 := PRG_Plant.H_T2;                                        // nível do T2 vindo do modelo da planta (simulação)
+TEMP   := PLC_PRG.TT_102_PV;                                     // temperatura do T2 vinda do transmissor escalonado
+SISTEMA_ON := PLC_PRG.M_SISTEMA AND PLC_PRG.AUTO;                // o ciclo só roda com sistema ligado e em AUTO
+TEMP_OK := TEMP &gt;= TT_SP_BAIXO;                                  // temperatura já atingiu a faixa ideal
+
+// ---- Histerese do aquecedor ----
+SINAL_OK := NOT (PLC_PRG.FALHA_LT OR PLC_PRG.FALHA_TT);          // sinais do LT-101 e do TT-102 validos
+IF SINAL_OK AND (TEMP &lt;= TT_SP_BAIXO) THEN                       // abaixo da faixa
+    AQ_LAT := TRUE;                                              // liga a memória do aquecedor
+ELSIF SINAL_OK AND (TEMP &gt;= TT_SP_ALTO) THEN                     // acima da faixa
+    AQ_LAT := FALSE;                                             // desliga a memória do aquecedor
+END_IF                                                           // com sinal invalido a memoria nao muda
+
+// ---- supervisao do tempo de cada etapa ----
+// Se uma etapa nao termina no prazo (bomba sem vazao, valvula travada, aquecedor queimado), pausa o ciclo e avisa
+IF (ESTADO = 10) OR (ESTADO = 40) THEN
+    PT_ETAPA := T#60S;                                           // etapas de nivel: normal ate 10 s
+ELSE
+    PT_ETAPA := T#600S;                                          // etapas de aquecimento: normal ate 180 s
+END_IF
+tEtapa(IN := SISTEMA_ON AND (NOT PAUSA) AND (ESTADO = EST_ANT) AND (ESTADO &gt; 0) AND (ESTADO &lt;&gt; 50) AND (ESTADO &lt;&gt; 90), PT := PT_ETAPA);
+EST_ANT := ESTADO;                                               // guarda a etapa para detectar a troca
+IF tEtapa.Q THEN                                                 // prazo estourado
+    FALHA_ETAPA := TRUE;                                         // memoriza
+ELSIF PLC_PRG.B_ACK THEN                                         // RECONHECE limpa e a etapa tenta de novo
+    FALHA_ETAPA := FALSE;
+END_IF
+
+// ---- falta de agua no T2 durante o ciclo ----
+// Da etapa 30 em diante o T2 sempre tem agua acima da LSL-102. Se a chave abrir por 1 s, a agua sumiu: pausa e avisa
+tFaltaAgua(IN := SISTEMA_ON AND (ESTADO &gt;= 30) AND NOT PLC_PRG.LSL_102, PT := T#1S);
+IF tFaltaAgua.Q THEN                                             // falta de agua confirmada
+    FALTA_AGUA := TRUE;                                          // memoriza
+ELSIF PLC_PRG.B_ACK AND (PLC_PRG.LSL_102 OR (ESTADO &lt; 30)) THEN  // so limpa com a agua de volta ou com o ciclo no inicio
+    FALTA_AGUA := FALSE;
+END_IF
+
+// ---- temperatura parada com o aquecedor ligado (sensor travado ou aquecedor sem potencia) ----
+IF NOT PLC_PRG.AE_001 OR (TEMP &gt; TT_SP_ALTO) OR (ABS(TEMP - TEMP_REF) &gt;= 0.2) THEN
+    TEMP_REF := TEMP;                                            // a leitura mudou, ou nao ha aquecimento: nova referencia
+    tTempFixa(IN := FALSE, PT := T#60S);                         // recomeca a contagem
+ELSE
+    tTempFixa(IN := TRUE, PT := T#60S);                          // conta o tempo com a leitura parada
+END_IF
+IF tTempFixa.Q THEN                                              // 60 s sem mudar 0,2 °C
+    FALHA_TEMP := TRUE;                                          // memoriza
+ELSIF PLC_PRG.B_ACK THEN                                         // RECONHECE limpa e tenta de novo
+    FALHA_TEMP := FALSE;
+END_IF
+IF FALHA_TEMP THEN PLC_PRG.CMD_AE := FALSE; END_IF               // em MANUAL tambem desliga o aquecedor
+
+PAUSA := PRG_Plant.fbVFD.bFalha OR FALHA_ETAPA OR FALTA_AGUA OR FALHA_TEMP;   // ciclo congelado: nem estados nem tempos avancam
+
+// ---- Tempo de espera da recirculação ----
+TEMPO_RECIRC := LIMIT(5.0, TEMPO_RECIRC, 30.0);                  // limita o tempo ajustado a 5-30 s
+T_REC_S := REAL_TO_DINT(TEMPO_RECIRC);                           // converte para segundos inteiros
+tEsp30(IN := (ESTADO = 50) AND (NOT PAUSA), PT := DINT_TO_TIME(T_REC_S * 1000)); // conta o tempo enquanto estiver no estado 50
+tEsp60(IN := (ESTADO = 90) AND (NOT PAUSA), PT := T#60S);                        // conta 60 s enquanto estiver no estado 90
+
+// ---- Partida / parada do ciclo ----
+IF NOT SISTEMA_ON THEN                                           // sistema desligado ou em manual
+    ESTADO := 0;                                                 // volta ao estado parado
+    K := 0;                                                      // zera a rodada
+ELSIF ESTADO = 0 THEN                                            // sistema ligado e ainda parado
+    ESTADO := 10;                                                // inicia o ciclo pelo enchimento
+END_IF
+
+K := LIMIT(0, K, 4);   // protecao do indice dos vetores (K so vale 0..4)
+VEL_REF   := VEL_RND[K];                                         // velocidade do inversor da rodada atual
+ANT_BOMBA := 10.0 * (VEL_REF / 100.0) * (VEL_REF / 100.0);       // antecipação da parada da bomba (cresce com a velocidade)
+
+// ---- Pedidos zerados a cada ciclo; o estado ativo liga só o que precisa ----
+FV_QUER := FALSE;                                                // sem pedido da válvula
+AQ_QUER := FALSE;                                                // sem pedido do aquecedor
+B_QUER  := FALSE;                                                // sem pedido da bomba
+
+IF SINAL_OK AND NOT PAUSA THEN                                   // em pausa ou com sinal invalido o estado fica congelado
+CASE ESTADO OF
+    10: // enche o T2 até 20 % (mínimo para ligar o aquecedor)
+        FV_QUER := NIV_T2 &lt; 20.0;                                // abre a FV enquanto T2 &lt; 20 %
+        IF NIV_T2 &gt;= 20.0 THEN ESTADO := 20; END_IF              // T2 com 20 %: passa a aquecer
+
+    20: // aquece com o T2 entre 20 e 30 %
+        FV_QUER := NIV_T2 &lt; 30.0;                                // continua enchendo até 30 %
+        AQ_QUER := AQ_LAT;                                       // aquecedor segue a histerese
+        IF TEMP_OK THEN ESTADO := 30; END_IF                     // temperatura na faixa: segue para o estado 30
+
+    30: // aquecido: puxa mais água até 70 % no T2; aquecedor mantém a temperatura
+        FV_QUER := NIV_T2 &lt; 70.0;                                // enche o T2 até 70 %
+        AQ_QUER := AQ_LAT;                                       // mantém a temperatura
+        IF (NIV_T2 &gt;= 70.0) AND TEMP_OK THEN                     // T2 cheio e quente
+            K := 0;                                              // começa na rodada 1
+            ESTADO := 40;                                        // inicia a recirculação
+        END_IF
+
+    35: // ajuste de temperatura antes de uma nova volta do ciclo
+        AQ_QUER := AQ_LAT;                                       // aquece conforme a histerese
+        IF TEMP_OK THEN                                          // temperatura na faixa
+            K := 0;                                              // reinicia as rodadas
+            ESTADO := 40;                                        // nova volta de recirculação
+        END_IF
+
+    40: // aquecedor desligado, bomba envia água quente do T2 para o T1
+        B_QUER := TRUE;                                          // pede a bomba
+        // para ao atingir o alvo do T1 (com antecipação) ou se o T2 ficar sem água (LSL-102)
+        IF (NIV_T1 &gt;= P_T1[K] - ANT_BOMBA) OR (NOT PLC_PRG.LSL_102) THEN ESTADO := 50; END_IF
+
+    50: // aguarda TEMPO_RECIRC (5 a 30 s, ajustado na tela)
+        AQ_QUER := AQ_LAT;                                       // mantém a temperatura durante a espera
+        IF tEsp30.Q THEN ESTADO := 60; END_IF                    // tempo cumprido: libera a água para o T2
+
+    60: // o T1 libera água para o T2 por gravidade até o alvo; religa o aquecedor se preciso
+        FV_QUER := NIV_T2 &lt; F_T2[K];                             // abre a FV até o alvo do T2 da rodada
+        AQ_QUER := AQ_LAT;                                       // mantém a temperatura
+        // alvo atingido (ou T1 quase vazio) com temperatura ok: fecha a rodada
+        IF ((NIV_T2 &gt;= F_T2[K]) OR (NIV_T1 &lt;= 12.0)) AND TEMP_OK THEN
+            IF K &gt;= 4 THEN                                       // última rodada concluída
+                ESTADO := 80;                                    // vai ao ajuste final
+            ELSE
+                K := K + 1;                                      // próxima rodada
+                ESTADO := 40;                                    // novo envio pela bomba
+            END_IF
+        END_IF
+
+    80: // ajuste final: niveis em 50 %, aquecedor liga ate a temperatura chegar no setpoint (-1 %)
+        AQ_QUER := TEMP &lt; TT_SP_OPER * 0.99;                     // aquece até chegar a 99 % do setpoint
+        IF TEMP &gt;= TT_SP_OPER * 0.99 THEN ESTADO := 90; END_IF   // atingiu: vai ao equilíbrio
+
+    90: // T1 = T2 = 50 %, aquecedor desligado; aguarda 1 minuto para recomeçar
+        IF tEsp60.Q THEN ESTADO := 35; END_IF                    // passado 1 min: nova volta do ciclo
+END_CASE
+END_IF
+
+// ---- Indicadores de fase para a tela ----
+FASE_AQUEC  := (ESTADO = 10) OR (ESTADO = 20) OR (ESTADO = 30) OR (ESTADO = 35);   // fase 1
+FASE_RECIRC := (ESTADO = 40) OR (ESTADO = 50) OR (ESTADO = 60) OR (ESTADO = 80);   // fase 2
+FASE_EQUIL  := (ESTADO = 90);                                                       // fase 3
+
+// Cor da agua: abaixo da faixa ideal = ciano; na faixa ideal (SP -5 % .. SP +5 %) = vermelho claro; acima = vermelho
+IF PRG_Plant.TEMP_T2 &gt; TT_SP_ALTO THEN                           // T2 acima da faixa
+    COR_AGUA_T2 := 16#FFFF0000;                                  // vermelho
+ELSIF PRG_Plant.TEMP_T2 &gt;= TT_SP_BAIXO THEN                      // T2 na faixa ideal
+    COR_AGUA_T2 := 16#FFFF9696;                                  // vermelho claro (rosa)
+ELSE                                                             // T2 abaixo da faixa
+    COR_AGUA_T2 := 16#FF00FFFF;                                  // ciano (água fria)
+END_IF
+IF PRG_Plant.TEMP_T1 &gt; TT_SP_ALTO THEN                           // T1 acima da faixa
+    COR_AGUA_T1 := 16#FFFF0000;                                  // vermelho
+ELSIF PRG_Plant.TEMP_T1 &gt;= TT_SP_BAIXO THEN                      // T1 na faixa ideal
+    COR_AGUA_T1 := 16#FFFF9696;                                  // vermelho claro (rosa)
+ELSE                                                             // T1 abaixo da faixa
+    COR_AGUA_T1 := 16#FF00FFFF;                                  // ciano (água fria)
+END_IF
+
+// Depois de aquecida, a agua do T2 nao volta a ficar azul na recirculacao (a mistura com a agua fria baixa a temperatura)
+IF (FASE_RECIRC OR FASE_EQUIL) AND (COR_AGUA_T2 = 16#FF00FFFF) THEN
+    COR_AGUA_T2 := 16#FFFF9696;                                  // mantém a cor de água aquecida
+END_IF
+// No equilibrio (fase 3) a agua do T1 e do T2 tem a mesma cor (levemente avermelhada)
+IF FASE_EQUIL THEN
+    COR_AGUA_T1 := COR_AGUA_T2;                                  // T1 recebe a mesma cor do T2
+END_IF
+// Camadas de cor da agua na tela (TRUE = camada escondida): rosa = faixa ideal, vermelho = acima
+// T1: tom fraco assim que passa de 50 % na recirculacao (agua vinda do T2); tom forte (igual ao T2) no equilibrio
+T1_ROSA_OFF := NOT ((PRG_Plant.TEMP_T1 &gt;= TT_SP_BAIXO) OR ((FASE_RECIRC OR FASE_EQUIL) AND (NIV_T1 &gt; 50.0)));   // mostra a camada rosa do T1
+T1_VERM_OFF := NOT (FASE_EQUIL OR (PRG_Plant.TEMP_T1 &gt; TT_SP_ALTO));                                           // mostra a camada vermelha do T1
+T2_ROSA_OFF := COR_AGUA_T2 = 16#FF00FFFF;                        // esconde a rosa só se a água do T2 é ciano
+T2_VERM_OFF := COR_AGUA_T2 &lt;&gt; 16#FFFF0000;                       // esconde a vermelha se não é vermelho
+
+// Display TT-102: verde do STATUS no setpoint (+-1 %), verde mais claro de SP-5 % ate SP-1 %,
+// verde mais escuro de SP+1 % ate SP+5 %; fora da faixa fica cinza (cor normal)
+IF (TEMP &gt;= TT_SP_OPER * 0.99) AND (TEMP &lt;= TT_SP_OPER * 1.01) THEN
+    COR_TT := 16#FF80FF00;          // verde exato (mesmo dos indicadores de STATUS)
+ELSIF (TEMP &gt;= TT_SP_BAIXO) AND (TEMP &lt; TT_SP_OPER * 0.99) THEN
+    COR_TT := 16#FFC8FF96;          // verde mais claro (abaixo do setpoint)
+ELSIF (TEMP &gt; TT_SP_OPER * 1.01) AND (TEMP &lt;= TT_SP_ALTO) THEN
+    COR_TT := 16#FF5AC300;          // verde mais escuro (acima do setpoint)
+ELSE
+    COR_TT := 16#FFFFFFFF;          // fora da faixa: branco
+END_IF
+
+// Display TT-102: falha do sensor mostra ERROR; senao temperatura com 1 casa decimal
+IF PLC_PRG.FALHA_TT THEN                                         // transmissor em falha
+    TXT_TT := 'TT-102: ERROR';                                   // mostra ERROR
+ELSE
+    TT10 := REAL_TO_DINT(MAX(0.0, TEMP) * 10.0);                 // temperatura x10 inteira
+    // monta o texto "TT-102: 40.0 °C" a partir da parte inteira e da casa decimal
+    TXT_TT := CONCAT('TT-102: ', CONCAT(DINT_TO_STRING(TT10 / 10), CONCAT('.', CONCAT(DINT_TO_STRING(TT10 MOD 10), ' °C'))));
+END_IF
+
+// Texto do display (sem acentos para compatibilidade com a visualizacao)
+RND_TXT := INT_TO_STRING(K + 1);                                 // rodada exibida (1 a 5)
+SEG_ESP := 0;                                                    // zera os segundos restantes
+IF ESTADO = 50 THEN                                              // espera da recirculação
+    SEG_ESP := MAX(0, T_REC_S - TIME_TO_DINT(tEsp30.ET) / 1000); // segundos que faltam
+ELSIF ESTADO = 90 THEN                                           // espera do equilíbrio
+    SEG_ESP := MAX(0, 60 - TIME_TO_DINT(tEsp60.ET) / 1000);      // segundos que faltam de 60
+END_IF
+SEG_TXT := DINT_TO_STRING(SEG_ESP);                              // segundos restantes em texto
+
+CASE ESTADO OF                                                   // texto da etapa atual para a tela
+    0:  ETAPA_TXT := 'PARADO - aguardando LIGA / modo AUTO';
+    10: ETAPA_TXT := '1 AQUECIMENTO: enchendo T2 ate 20%';
+    20: ETAPA_TXT := '1 AQUECIMENTO: aquecendo T2 (enchendo ate 30%)';
+    30: ETAPA_TXT := '1 AQUECIMENTO: enchendo T2 ate 70%';
+    35: ETAPA_TXT := '1 AQUECIMENTO: ajustando temperatura (nova volta)';
+    40: ETAPA_TXT := CONCAT('2 RECIRCULACAO: bomba T2 -&gt; T1 (rodada ', CONCAT(RND_TXT, '/5)'));
+    50: ETAPA_TXT := CONCAT('2 RECIRCULACAO: aguardando, faltam ', CONCAT(SEG_TXT, ' s'));
+    60: ETAPA_TXT := CONCAT('2 RECIRCULACAO: T1 -&gt; T2 por gravidade (rodada ', CONCAT(RND_TXT, '/5)'));
+    80: ETAPA_TXT := '2 RECIRCULACAO: ajuste final da temperatura no setpoint';
+    90: ETAPA_TXT := CONCAT('3 EQUILIBRIO: T1=T2=50%, recomeca em ', CONCAT(SEG_TXT, ' s'));
+ELSE
+    ETAPA_TXT := '';                                             // estado desconhecido: texto vazio
+END_CASE
+IF AQ_QUER THEN                                                  // aquecedor pedido
+    ETAPA_TXT := CONCAT(ETAPA_TXT, ' | aquecedor LIGADO');       // acrescenta o aviso ao texto
+END_IF
+
+// Pausa: com o inversor em falha ou etapa fora do prazo, nenhuma saida e pedida em AUTO
+// (em MANUAL a bomba tambem nao parte com o inversor em falha: rede 17 do PLC_PRG)
+IF PAUSA THEN
+    B_QUER  := FALSE;                                            // não pede a bomba
+    FV_QUER := FALSE;                                            // válvula fecha
+    AQ_QUER := FALSE;                                            // não pede o aquecedor
+    IF PRG_Plant.fbVFD.bFalha THEN
+        ETAPA_TXT := 'CICLO PAUSADO - FALHA DO INVERSOR';        // avisa na tela
+    ELSIF FALTA_AGUA THEN
+        ETAPA_TXT := 'CICLO PAUSADO - FALTA DE AGUA NO T2: VERIFICAR E RECONHECER';
+    ELSIF FALHA_TEMP THEN
+        ETAPA_TXT := 'PAUSADO - TEMPERATURA NAO MUDA: VERIFICAR SENSOR E AQUECEDOR';
+    ELSE
+        ETAPA_TXT := 'CICLO PAUSADO - ETAPA FORA DO TEMPO: VERIFICAR E RECONHECER';
+    END_IF
+END_IF
+
+// Alarme de nivel baixo no T2: bomba (AUTO ou manual) ou aquecedor manual pedidos sem agua no T2 (LSL-102)
+ALM_NV_BAIXO := ((PLC_PRG.AUTO AND B_QUER) OR ((NOT PLC_PRG.AUTO) AND (PLC_PRG.CMD_B OR PLC_PRG.CMD_AE)))
+                AND NOT PLC_PRG.LSL_102 OR FALTA_AGUA;
+IF ALM_NV_BAIXO THEN                                             // alarme ativo
+    COR_LSL102 := 16#FFFF0000;                                   // LSL-102 fica vermelho
+ELSE
+    COR_LSL102 := 16#FFE1E1E1;                                   // LSL-102 cinza normal
+END_IF
+
+// Pedido do aquecedor para o ladder (FV_QUER e B_QUER tambem sao lidos direto pelo ladder).
+// Alarme de nivel alto do T1 removido (travava a partida); o alarme fica so no LSL-102.
+AQ_LIGA := AQ_QUER;                                              // entrega o pedido do aquecedor ao ladder</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>94493325-6c4d-4717-882c-e7da81e6cc16</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="GVL">
+        <variable name="LT_RAW_MIN">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="6553" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 4 mA = 0 % (a entrada lê 0 a 20 mA como 0 a 32767)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="LT_RAW_MAX">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="32767" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 20 mA = 100 %</xhtml>
+          </documentation>
+        </variable>
+        <variable name="LT_ENG_MIN">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="0.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> %</xhtml>
+          </documentation>
+        </variable>
+        <variable name="LT_ENG_MAX">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="100.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> %</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TT_RAW_MIN">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="6553" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 4 mA = 0 °C (a entrada lê 0 a 20 mA como 0 a 32767)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TT_RAW_MAX">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="32767" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 20 mA = 100 °C</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TT_ENG_MIN">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="0.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> graus C</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TT_ENG_MAX">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="100.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> graus C</xhtml>
+          </documentation>
+        </variable>
+        <variable name="RAW_FALHA_MIN">
+          <type>
+            <INT />
+          </type>
+          <initialValue>
+            <simpleValue value="5000" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Abaixo disso (&lt; ~3 mA) = falha de sensor/fio rompido</xhtml>
+          </documentation>
+        </variable>
+        <variable name="TEMP_DESARME_PCT">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="15.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Sobretemperatura: desarma acima de SP + este % (corta aquecedor e bomba)</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>93951801-7668-4aa5-a264-1919b4bd66fa</ObjectId>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="GVL_MB">
+        <variable name="cmdStart">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 0: LIGA</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdStop">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 1: DESLIGA</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdAck">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 2: RECONHECE</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdAuto">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 3: pulso inverte AUTO/MANUAL</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdFV">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 4: pulso inverte CMD_FV</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdAE">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 5: pulso inverte CMD_AE</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdB">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 6: pulso inverte CMD_B</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdReset">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> bobina 7: reservado</xhtml>
+          </documentation>
+        </variable>
+        <variable name="cmdSim">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Comando de simulacao (E3 -&gt; CLP): registrador de retencao 1 = Entradas[1]
+ valor = codigo + 100 (o E3 alterna +100 a cada clique, entao todo clique muda o valor)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stSistema">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stFV">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 1</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stAE">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 2</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stB">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 3</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stAlarme">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 4</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stAlmNiv">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 5</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stAlmTemp">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 6</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stFalhaLT">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 7</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stFalhaTT">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 8</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stAuto">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 9</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stCmdFV">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 10</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stCmdAE">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 11</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stCmdB">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 12</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stLSH101">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 13</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stLSL101">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 14</xhtml>
+          </documentation>
+        </variable>
+        <variable name="stLSL102">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> 15</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wNivelX10">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 1: nivel % x10</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wTempX10">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 2: temperatura C x10</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wLtRaw">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 3: LT-101 bruto</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wTtRaw">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 4: TT-102 bruto</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wDiag">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> reg 5: diagnostico (byte baixo = ESTADO do ciclo; bit 8 = falha do inversor; bit 9 = nivel baixo T2; bit 10 = falha LT-101; bit 11 = falha TT-102)</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>63da6776-507e-4352-b979-fd94106f924e</ObjectId>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="01_Controle">
+          <Object Name="PLC_PRG" ObjectId="3f345027-d48d-45a0-bc89-6fbe94ce46da" />
+          <Object Name="GVL" ObjectId="93951801-7668-4aa5-a264-1919b4bd66fa" />
+          <Object Name="FC_Scale" ObjectId="727b4356-d1a8-475f-8fbd-a77928559cf3" />
+          <Object Name="GVL_MB" ObjectId="63da6776-507e-4352-b979-fd94106f924e" />
+          <Object Name="MB_Interface" ObjectId="ced7a77f-5da9-4ce8-afbd-1d7db27def1d" />
+          <Object Name="PRG_Sequenciador" ObjectId="94493325-6c4d-4717-882c-e7da81e6cc16" />
+        </Folder>
+        <Folder Name="02_Simulacao">
+          <Object Name="PRG_Plant" ObjectId="ed018893-0b4c-44b2-88dc-004b31fc5218" />
+          <Object Name="FB_Optidrive_Sim" ObjectId="7c6d7df8-7678-440c-920b-e55ac1ed82ec" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

@@ -1,0 +1,19 @@
+# CODESYS: projeto binário e arquivos gerados
+*.project
+*.opt
+*.precompilecache
+*.bootinfo*
+*.compileinfo
+*.~u
+*.bak
+# Elipse E3: projeto, domínio, banco de execução e driver de terceiros
+*.prj
+*.dom
+*.mdb
+*.ldb
+Modbus.dll
+Modbus_*.chm
+Modbus_*.pdf
+# Sistema
+Thumbs.db
+__pycache__/

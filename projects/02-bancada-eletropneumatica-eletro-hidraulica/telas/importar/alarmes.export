@@ -1,0 +1,502 @@
+<ExportFile>
+  <StructuredView Guid="{d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84}">
+<Single xml:space="preserve" Type="{3daac5e4-660e-42e4-9cea-3711b98bfb63}" Method="IArchivable">
+  <Null Name="Profile" />
+  <List2 Name="EntryList">
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3545dfb5-49e6-4902-aae8-5e41d8c18949</Single>
+        <Single Name="Name" Type="string">Alarm Configuration</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">c0a56ce5-14a3-4757-ac56-3eab44c974b3</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639343443392667001</Single>
+      </Single>
+      <Single Name="Object" Type="{c0a56ce5-14a3-4757-ac56-3eab44c974b3}" Method="IArchivable">
+        <Single Name="UniqueIdGenerator" Type="string">4</Single>
+        <Single Name="LanguageModelData" Type="{9629e84e-106c-4356-9207-c214a88a8615}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">4fb3703d-765e-4ea8-a775-c65751b83e78</Single>
+          <Single Name="FB_InitGuid" Type="System.Guid">cf9aa546-1005-4a30-8947-5aa2a34875cf</Single>
+          <Single Name="FB_ExitGuid" Type="System.Guid">665214be-3d29-4b63-82cd-7e9ceec7a2b8</Single>
+          <Single Name="FB_ReinitGuid" Type="System.Guid">6559f5f5-3f5e-4325-8f4f-93e65ded6398</Single>
+          <Single Name="GetStorageGuid" Type="System.Guid">55ffa08c-23f1-4976-9cfa-2301ab55c480</Single>
+          <Single Name="HasStorageGuid" Type="System.Guid">5df096b0-0d7c-4127-82bf-1e5d8e2a553f</Single>
+          <Single Name="GVLGuid" Type="System.Guid">7aba9be6-9c6c-45ae-b06d-0736056c33d6</Single>
+          <Single Name="AlarmgroupIDEnumGuid" Type="System.Guid">23bdfab1-b96c-4ca2-99c4-74f7dec3ba66</Single>
+          <Single Name="AlarmgroupInternalIDEnumGuid" Type="System.Guid">46201399-e4da-4826-9db5-a432c3df672b</Single>
+          <Single Name="AlarmclassInternalIDEnumGuid" Type="System.Guid">a3ddbd1d-ea80-476e-85af-251886397600</Single>
+        </Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3545dfb5-49e6-4902-aae8-5e41d8c18949</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">844cab48-f641-4e50-ba21-7fa034ca9d7d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="Name" Type="string">Alarmes_Bancada</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">21f4ed1d-ec95-4666-820e-4abf64d93d6b</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639343443231709725</Single>
+      </Single>
+      <Single Name="Object" Type="{21f4ed1d-ec95-4666-820e-4abf64d93d6b}" Method="IArchivable">
+        <Single Name="UniqueIdGenerator" Type="string">6</Single>
+        <Single Name="InternalID" Type="uint">4</Single>
+        <Null Name="Deactivation" />
+        <Dictionary Type="System.Collections.Hashtable" Name="Alarms">
+          <Entry>
+            <Key>
+              <Single Type="string">0</Single>
+            </Key>
+            <Value>
+              <Single Type="{24db3d30-991e-4330-9002-3d2815bba445}" Method="IArchivable">
+                <Single Name="InternalID" Type="uint">1</Single>
+                <Single Name="ID" Type="string">0</Single>
+                <Single Name="ObservationType" Type="{49b5b622-1e6e-4135-86f1-cbdaed25643c}" Method="IArchivable">
+                  <Single Name="Comparison" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">Equal</Single>
+                  <Single Name="ExpressionToCompare" Type="string">TRUE</Single>
+                  <Single Name="Expression" Type="string">ALM_EMERG</Single>
+                </Single>
+                <Single Name="AlarmClass" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+                  <Single Name="Guid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                  <Single Name="Name" Type="string">Error</Single>
+                </Single>
+                <Null Name="Deactivation" />
+                <Null Name="MinPendingTime" />
+                <Null Name="LatchVariable1" />
+                <Null Name="LatchVariable2" />
+                <Null Name="HigherPrioAlarm" />
+                <Null Name="AdditionalLatchVariables" />
+                <Null Name="AdditionalMessageIDs" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="string">1</Single>
+            </Key>
+            <Value>
+              <Single Type="{24db3d30-991e-4330-9002-3d2815bba445}" Method="IArchivable">
+                <Single Name="InternalID" Type="uint">2</Single>
+                <Single Name="ID" Type="string">1</Single>
+                <Single Name="ObservationType" Type="{49b5b622-1e6e-4135-86f1-cbdaed25643c}" Method="IArchivable">
+                  <Single Name="Comparison" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">Equal</Single>
+                  <Single Name="ExpressionToCompare" Type="string">TRUE</Single>
+                  <Single Name="Expression" Type="string">ALM_RELE</Single>
+                </Single>
+                <Single Name="AlarmClass" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+                  <Single Name="Guid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                  <Single Name="Name" Type="string">Error</Single>
+                </Single>
+                <Null Name="Deactivation" />
+                <Null Name="MinPendingTime" />
+                <Null Name="LatchVariable1" />
+                <Null Name="LatchVariable2" />
+                <Null Name="HigherPrioAlarm" />
+                <Null Name="AdditionalLatchVariables" />
+                <Null Name="AdditionalMessageIDs" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="string">2</Single>
+            </Key>
+            <Value>
+              <Single Type="{24db3d30-991e-4330-9002-3d2815bba445}" Method="IArchivable">
+                <Single Name="InternalID" Type="uint">3</Single>
+                <Single Name="ID" Type="string">2</Single>
+                <Single Name="ObservationType" Type="{49b5b622-1e6e-4135-86f1-cbdaed25643c}" Method="IArchivable">
+                  <Single Name="Comparison" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">Equal</Single>
+                  <Single Name="ExpressionToCompare" Type="string">TRUE</Single>
+                  <Single Name="Expression" Type="string">ALM_SENS_A</Single>
+                </Single>
+                <Single Name="AlarmClass" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+                  <Single Name="Guid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                  <Single Name="Name" Type="string">Error</Single>
+                </Single>
+                <Null Name="Deactivation" />
+                <Null Name="MinPendingTime" />
+                <Null Name="LatchVariable1" />
+                <Null Name="LatchVariable2" />
+                <Null Name="HigherPrioAlarm" />
+                <Null Name="AdditionalLatchVariables" />
+                <Null Name="AdditionalMessageIDs" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="string">3</Single>
+            </Key>
+            <Value>
+              <Single Type="{24db3d30-991e-4330-9002-3d2815bba445}" Method="IArchivable">
+                <Single Name="InternalID" Type="uint">4</Single>
+                <Single Name="ID" Type="string">3</Single>
+                <Single Name="ObservationType" Type="{49b5b622-1e6e-4135-86f1-cbdaed25643c}" Method="IArchivable">
+                  <Single Name="Comparison" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">Equal</Single>
+                  <Single Name="ExpressionToCompare" Type="string">TRUE</Single>
+                  <Single Name="Expression" Type="string">ALM_SENS_B</Single>
+                </Single>
+                <Single Name="AlarmClass" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+                  <Single Name="Guid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                  <Single Name="Name" Type="string">Error</Single>
+                </Single>
+                <Null Name="Deactivation" />
+                <Null Name="MinPendingTime" />
+                <Null Name="LatchVariable1" />
+                <Null Name="LatchVariable2" />
+                <Null Name="HigherPrioAlarm" />
+                <Null Name="AdditionalLatchVariables" />
+                <Null Name="AdditionalMessageIDs" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="string">4</Single>
+            </Key>
+            <Value>
+              <Single Type="{24db3d30-991e-4330-9002-3d2815bba445}" Method="IArchivable">
+                <Single Name="InternalID" Type="uint">5</Single>
+                <Single Name="ID" Type="string">4</Single>
+                <Single Name="ObservationType" Type="{49b5b622-1e6e-4135-86f1-cbdaed25643c}" Method="IArchivable">
+                  <Single Name="Comparison" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">Equal</Single>
+                  <Single Name="ExpressionToCompare" Type="string">TRUE</Single>
+                  <Single Name="Expression" Type="string">ALM_TEMPO</Single>
+                </Single>
+                <Single Name="AlarmClass" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+                  <Single Name="Guid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                  <Single Name="Name" Type="string">Error</Single>
+                </Single>
+                <Null Name="Deactivation" />
+                <Null Name="MinPendingTime" />
+                <Null Name="LatchVariable1" />
+                <Null Name="LatchVariable2" />
+                <Null Name="HigherPrioAlarm" />
+                <Null Name="AdditionalLatchVariables" />
+                <Null Name="AdditionalMessageIDs" />
+              </Single>
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="string">5</Single>
+            </Key>
+            <Value>
+              <Single Type="{24db3d30-991e-4330-9002-3d2815bba445}" Method="IArchivable">
+                <Single Name="InternalID" Type="uint">6</Single>
+                <Single Name="ID" Type="string">5</Single>
+                <Single Name="ObservationType" Type="{49b5b622-1e6e-4135-86f1-cbdaed25643c}" Method="IArchivable">
+                  <Single Name="Comparison" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">Equal</Single>
+                  <Single Name="ExpressionToCompare" Type="string">TRUE</Single>
+                  <Single Name="Expression" Type="string">ALM_POS</Single>
+                </Single>
+                <Single Name="AlarmClass" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+                  <Single Name="Guid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                  <Single Name="Name" Type="string">Error</Single>
+                </Single>
+                <Null Name="Deactivation" />
+                <Null Name="MinPendingTime" />
+                <Null Name="LatchVariable1" />
+                <Null Name="LatchVariable2" />
+                <Null Name="HigherPrioAlarm" />
+                <Null Name="AdditionalLatchVariables" />
+                <Null Name="AdditionalMessageIDs" />
+              </Single>
+            </Value>
+          </Entry>
+        </Dictionary>
+        <Single Name="TextListReference" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+          <Single Name="Guid" Type="System.Guid">7e395029-299f-48e9-88b3-f54503a4a1e6</Single>
+          <Single Name="Name" Type="string">Alarmes_Bancada</Single>
+        </Single>
+        <Single Name="AlarmStorage" Type="{23323108-d8b8-4620-8b35-6925a5d5de21}" Method="IArchivable">
+          <Single Name="Guid" Type="System.Guid">93317b32-91a8-4923-9bb4-27e833032a48</Single>
+          <Single Name="Name" Type="string">AlarmStorage</Single>
+        </Single>
+        <Single Name="LanguageModelData" Type="{feee3291-fc4a-4055-b9b9-c248cc08b59c}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">fad708f8-0e81-4a14-a9c1-1110d1ecefcb</Single>
+          <Single Name="IsDeactivatedGuid" Type="System.Guid">551c7f4f-1603-4ca8-b1d6-745c4f7a10d5</Single>
+          <Single Name="AlarmgroupIsDeactivatedGuid" Type="System.Guid">e47c1252-c9cf-4912-9454-0a23de62d609</Single>
+          <Single Name="GetAlarms" Type="System.Guid">0d5170dd-9332-4cd4-88e5-5bf653ab3f1d</Single>
+          <Single Name="GetEvents" Type="System.Guid">a122e1f3-884b-461c-b27e-669c1782a69f</Single>
+          <Single Name="ExprEvaluatorGuid " Type="System.Guid">0804e71c-7bb1-4814-9f75-a32cb961d991</Single>
+          <Single Name="ChangeEvaluatorGuid " Type="System.Guid">3c5da9e0-da55-45cc-a8ab-66dad88ed0ca</Single>
+          <Single Name="IsTrueGuid" Type="System.Guid">b76be272-673f-4fb5-a487-6426c1a64032</Single>
+          <Single Name="DeactivatorGuid " Type="System.Guid">b40c127a-32ec-400d-943d-5413885c207a</Single>
+          <Single Name="HasChangedGuid" Type="System.Guid">557b29c2-8ea4-4f8d-8a8d-03a28500979f</Single>
+          <Single Name="DeactivatorIsDeactivatedGuid" Type="System.Guid">1b506ad7-68b5-40e0-99a9-157e8637cfb0</Single>
+          <Single Name="SetActiveAlarmGuid" Type="System.Guid">c7bdf578-da72-40c6-9b6b-d7376b906d58</Single>
+          <Single Name="SetActiveAlarmCountGuid" Type="System.Guid">287bafc7-9c1a-4cec-9b9c-9527444e5cdc</Single>
+          <Single Name="GetValueProviderGuid" Type="System.Guid">fb1b505d-0530-4aac-af02-8751e17f5d63</Single>
+          <Single Name="GetTextListNameGuid" Type="System.Guid">6b673a66-ef73-4cd0-8039-ae62c8da1c1e</Single>
+          <Single Name="ValueProviderGuid " Type="System.Guid">4eb7f380-344a-4e5c-b405-8b9a1893ed94</Single>
+          <Single Name="GetValueGuid" Type="System.Guid">02f62851-53dd-49d9-bb51-af849d6b9fcf</Single>
+          <Single Name="RaiseEventGuid" Type="System.Guid">96a193ba-67ef-42c1-b589-283d4dd0acec</Single>
+          <Single Name="GetNameGuid" Type="System.Guid">190c037b-bfce-4662-aadb-2131edb9c127</Single>
+          <Single Name="GetInternalIDGuid" Type="System.Guid">25804b98-08d9-47e7-818f-ee733a759668</Single>
+          <Single Name="GetStringIDGuid" Type="System.Guid">567fe1e0-3fdf-42ba-b7ec-1b248592dcb9</Single>
+          <Single Name="AlarmIDEnumGuid" Type="System.Guid">0a76b099-a4c8-48be-a332-87422ba60838</Single>
+          <Single Name="FB_InitGuid" Type="System.Guid">c3893a27-8e7b-4770-b08f-752cc974b199</Single>
+          <Single Name="FB_ReinitGuid" Type="System.Guid">c1151d25-7868-4fc4-a342-b896964382ad</Single>
+          <Single Name="InhibitOnlineChangeGuid" Type="System.Guid">851cc393-fa01-44e8-b56c-9b165fa4fa23</Single>
+          <Single Name="GuidReservedPouMethod0" Type="System.Guid">e7ac2964-0804-4e9b-a99d-6dd17c7e7f1c</Single>
+          <Single Name="GuidReservedPouMethod1" Type="System.Guid">fa2a0ea8-d3b2-4f4f-9461-2683ce2a5038</Single>
+          <Single Name="GuidReservedPouMethod2" Type="System.Guid">de9c8e85-93df-4dd8-9b23-d57a841344c6</Single>
+          <Single Name="GuidReservedPouMethod3" Type="System.Guid">02335c3f-2eab-41aa-9464-73e3794c14fb</Single>
+          <Single Name="GuidReservedPouMethod4" Type="System.Guid">a087f3a0-f926-4857-8d53-8e5cb5d68f6d</Single>
+          <Single Name="GuidReservedPouMethod5" Type="System.Guid">653f5f90-ea09-42f6-8c65-4cf202d1d6ee</Single>
+          <Single Name="GuidReservedPouMethod6" Type="System.Guid">39178320-3099-427b-ab35-74ff8f509004</Single>
+          <Single Name="GuidReservedPouMethod7" Type="System.Guid">53ff56ad-9ed5-4bc9-8fd5-5e1fca0c1adf</Single>
+          <Single Name="GuidReservedPouMethod8" Type="System.Guid">e3d0c067-911b-4df9-931a-71478acd9805</Single>
+          <Single Name="GuidReservedPouMethod9" Type="System.Guid">17e4349c-dc7d-4b29-86ad-b2bc415474b8</Single>
+          <Single Name="GuidReservedPouMethod10" Type="System.Guid">83364980-a791-4744-ada7-99d144de4fd2</Single>
+        </Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Alarm Configuration</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">4bb5ab08-447b-4a4f-87f4-aa1abc4aff0b</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="Name" Type="string">Error</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">b8b46f61-c7c1-4259-87e4-26fe674798f9</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639339774443686907</Single>
+      </Single>
+      <Single Name="Object" Type="{b8b46f61-c7c1-4259-87e4-26fe674798f9}" Method="IArchivable">
+        <Single Name="LanguageModelData" Type="{88c58489-27f3-4716-8d69-2e873ecb2a7c}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">520385c7-b8e4-498b-9e94-8ec20bf6769c</Single>
+          <Single Name="SetAlarmNotifiablesGuid" Type="System.Guid">ad4af153-7d70-41f4-99e0-5a99548cadc4</Single>
+          <Single Name="SetDisplayOptionsGuid" Type="System.Guid">4a81ea63-7ee2-4bed-b4cb-7e57b770a599</Single>
+          <Single Name="FB_InitGuid" Type="System.Guid">253ef92b-259c-4c2d-b53b-8726b1e3b23f</Single>
+          <Single Name="FB_ReinitGuid" Type="System.Guid">1394de54-b995-4cf4-882a-e2a0dcc4eff4</Single>
+        </Single>
+        <Single Name="InternalID" Type="uint">1</Single>
+        <Single Name="Priority" Type="byte">10</Single>
+        <Single Name="Archiving" Type="bool">True</Single>
+        <Single Name="AcknowledgeMethod" Type="{bb53cc3f-9c80-4137-90f3-49c82d3256ff}">REP</Single>
+        <Single Name="AcknowledgeSeparately" Type="bool">False</Single>
+        <List Name="NotificationActions" Type="System.Collections.ArrayList" />
+        <Dictionary Type="System.Collections.Hashtable" Name="DisplayOptions">
+          <Entry>
+            <Key>
+              <Single Type="{ea83e1a5-7926-4310-ae4e-46243f2be6e3}">Active</Single>
+            </Key>
+            <Value>
+              <Null />
+            </Value>
+          </Entry>
+          <Entry>
+            <Key>
+              <Single Type="{ea83e1a5-7926-4310-ae4e-46243f2be6e3}">Normal</Single>
+            </Key>
+            <Value>
+              <Null />
+            </Value>
+          </Entry>
+        </Dictionary>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Alarm Configuration</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">5cf99e92-8fc6-4c15-815c-496ced48dcba</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="Name" Type="string">Warning</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">b8b46f61-c7c1-4259-87e4-26fe674798f9</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639339773817778632</Single>
+      </Single>
+      <Single Name="Object" Type="{b8b46f61-c7c1-4259-87e4-26fe674798f9}" Method="IArchivable">
+        <Single Name="LanguageModelData" Type="{88c58489-27f3-4716-8d69-2e873ecb2a7c}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">61e8f615-54f9-441b-8230-eb2a6d46fe4f</Single>
+          <Single Name="SetAlarmNotifiablesGuid" Type="System.Guid">9753e665-69d7-4e59-84a4-bb899386310b</Single>
+          <Single Name="SetDisplayOptionsGuid" Type="System.Guid">87306bb8-e614-4b99-9638-61792e5db493</Single>
+          <Single Name="FB_InitGuid" Type="System.Guid">3be37131-f4c9-454a-9dc5-e0a6de4cb0d5</Single>
+          <Single Name="FB_ReinitGuid" Type="System.Guid">61526f33-f078-4af7-b39a-e7c4e32f1326</Single>
+        </Single>
+        <Single Name="InternalID" Type="uint">2</Single>
+        <Single Name="Priority" Type="byte">30</Single>
+        <Single Name="Archiving" Type="bool">False</Single>
+        <Single Name="AcknowledgeMethod" Type="{bb53cc3f-9c80-4137-90f3-49c82d3256ff}">REP</Single>
+        <Single Name="AcknowledgeSeparately" Type="bool">False</Single>
+        <List Name="NotificationActions" Type="System.Collections.ArrayList" />
+        <Dictionary Type="System.Collections.Hashtable" Name="DisplayOptions" />
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Alarm Configuration</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">5b278bdc-1d8b-44e8-81be-e9e8543ee92b</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="Name" Type="string">Info</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">b8b46f61-c7c1-4259-87e4-26fe674798f9</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639339773818003891</Single>
+      </Single>
+      <Single Name="Object" Type="{b8b46f61-c7c1-4259-87e4-26fe674798f9}" Method="IArchivable">
+        <Single Name="LanguageModelData" Type="{88c58489-27f3-4716-8d69-2e873ecb2a7c}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">9f0aa7be-ced1-457a-92f6-c36052227afe</Single>
+          <Single Name="SetAlarmNotifiablesGuid" Type="System.Guid">ed393964-c43c-4669-bd43-a587b40c61d6</Single>
+          <Single Name="SetDisplayOptionsGuid" Type="System.Guid">2552a911-3dbc-468f-96cf-d59ff7f2af20</Single>
+          <Single Name="FB_InitGuid" Type="System.Guid">1a6ff784-0d48-46f1-86d1-56f9bff629a6</Single>
+          <Single Name="FB_ReinitGuid" Type="System.Guid">046829ac-06f3-478c-b0b0-6eee7277b617</Single>
+        </Single>
+        <Single Name="InternalID" Type="uint">3</Single>
+        <Single Name="Priority" Type="byte">100</Single>
+        <Single Name="Archiving" Type="bool">False</Single>
+        <Single Name="AcknowledgeMethod" Type="{bb53cc3f-9c80-4137-90f3-49c82d3256ff}">REP</Single>
+        <Single Name="AcknowledgeSeparately" Type="bool">False</Single>
+        <List Name="NotificationActions" Type="System.Collections.ArrayList" />
+        <Dictionary Type="System.Collections.Hashtable" Name="DisplayOptions" />
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Alarm Configuration</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">93317b32-91a8-4923-9bb4-27e833032a48</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="Name" Type="string">AlarmStorage</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">5bd56248-46fc-4108-be33-ed01ad87d070</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639343443392511925</Single>
+      </Single>
+      <Single Name="Object" Type="{5bd56248-46fc-4108-be33-ed01ad87d070}" Method="IArchivable">
+        <Single Name="LanguageModelData" Type="{a4a9aa93-a983-4916-b80b-1c22588622ea}" Method="IArchivable">
+          <Single Name="FbInstanceGuid" Type="System.Guid">ba3dfe52-c477-42f2-9493-da4ff49d53fe</Single>
+          <Single Name="GetSubDirectoryGuid" Type="System.Guid">f97cbe10-3a1e-40af-8b49-426a6426bf2b</Single>
+          <Single Name="GetFileLimitGuid" Type="System.Guid">2a236c45-7b1c-4d3b-a867-04a862c29b69</Single>
+          <Single Name="GetMaxRecordCountGuid" Type="System.Guid">d748cc04-47a3-4597-9edd-e9f115674772</Single>
+          <Single Name="GetStorageSizeGuid" Type="System.Guid">ff31742a-dd31-4151-b88c-1fccb49200e4</Single>
+          <Single Name="GetRecordSizeGuid" Type="System.Guid">a36a600b-d523-4acf-acfa-546d8e62560a</Single>
+        </Single>
+        <Null Name="SubDirectory" />
+        <Single Name="Limit" Type="{c8240798-5e24-4ecb-bb4f-b7c7a766c414}" Method="IArchivable">
+          <Single Name="CountRecords" Type="ulong">1000</Single>
+        </Single>
+        <Single Name="CircularBuffer" Type="bool">False</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Alarm Configuration</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">7e395029-299f-48e9-88b3-f54503a4a1e6</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+        <Single Name="Name" Type="string">Alarmes_Bancada</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2bef0454-1bd3-412a-ac2c-af0f31dbc40f</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid" />
+        <Single Name="Timestamp" Type="long">639343435369673500</Single>
+      </Single>
+      <Single Name="Object" Type="{2bef0454-1bd3-412a-ac2c-af0f31dbc40f}" Method="IArchivable">
+        <Single Name="UniqueIdGenerator" Type="string">0</Single>
+        <List Name="TextList" Type="System.Collections.ArrayList">
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string">0</Single>
+            <Single Name="TextDefault" Type="string">Emergência. Inspecione, solte o botão e rearme no painel</Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string">1</Single>
+            <Single Name="TextDefault" Type="string">Relé de segurança não desarmou. Chame a manutenção</Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string">2</Single>
+            <Single Name="TextDefault" Type="string">Sensores do A. Verifique P1 e P2</Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string">3</Single>
+            <Single Name="TextDefault" Type="string">Sensores do B. Verifique P3 e P4</Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string">4</Single>
+            <Single Name="TextDefault" Type="string">Movimento acima do prazo. Verifique cilindro, válvula e sensor</Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string">5</Single>
+            <Single Name="TextDefault" Type="string">Posição incompatível. Verifique os dois cilindros</Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+          <Single Type="{53da1be7-ad25-47c3-b0e8-e26286dad2e0}" Method="IArchivable">
+            <Single Name="TextID" Type="string"></Single>
+            <Single Name="TextDefault" Type="string"></Single>
+            <List Name="LanguageTexts" Type="System.Collections.ArrayList" />
+          </Single>
+        </List>
+        <List Name="Languages" Type="System.Collections.ArrayList" />
+        <Single Name="GuidInit" Type="System.Guid">beaf5f73-d248-4882-aa6a-d6514447a68c</Single>
+        <Single Name="GuidReInit" Type="System.Guid">8c57a099-2281-425b-8bab-ed51a384a125</Single>
+        <Single Name="GuidExitX" Type="System.Guid">2dfc52b4-8605-4a4a-a1a4-af70d9c400b5</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f8040f12-c6c3-4146-860f-ea50d82515e2</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">Device</Single>
+        <Single Type="string">CP Logic</Single>
+        <Single Type="string">Application</Single>
+        <Single Type="string">Alarm Configuration</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+  </List2>
+  <Null Name="ProfileName" />
+</Single>  </StructuredView>
+</ExportFile>
